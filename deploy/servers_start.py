@@ -144,7 +144,9 @@ print(f'\n=> 开始运行 server.go，运行分布式服务端')
 for serverip in cluster_servers:
     remote_log_file = os.path.join(log_dir, f"server_output_{serverip}.log")
     # 在每个节点异步执行 go run server.go 
-    cmd = f'cd {exec_dir} && nohup `which go` run server.go -dataset {dataset_path} -cachegroup "{cache_group}" -cachetype {cache_type} -partition_type "{partition_type}" -rpcport {grpc_port}'
+    # -nodeip 显式指定本节点 IP：Go server 的自动探测只认 12.x.x.x 网段，
+    # 真实集群（云内网 10.x/172.x/192.168.x）下必须显式传入，否则 server 识别不到自己
+    cmd = f'cd {exec_dir} && nohup `which go` run server.go -nodeip {serverip} -dataset {dataset_path} -cachegroup "{cache_group}" -cachetype {cache_type} -partition_type "{partition_type}" -rpcport {grpc_port}'
     if statistic:
         cmd += f' -statistic'
     if multi_feat_file:

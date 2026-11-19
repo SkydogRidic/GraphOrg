@@ -72,8 +72,9 @@ def print_results(results):
                 print(f"  Model: {model}, Max Accuracy: {max_acc:.4f}")
         print()  # 空行分隔不同组
 
-# 指定日志文件所在的目录
-log_directory = 'log_acc'  # 请替换为你的日志文件所在目录路径
+# 指定日志文件所在的目录（默认：仓库根目录下的 reference_logs/，即上游参考跑日志）
+log_directory = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             'reference_logs')
 
 # 调用函数并打印结果
 if __name__ == "__main__":

@@ -24,7 +24,8 @@ Go server 通过扫描网卡自动探测"自己"的 IP。但单机上所有别�
 
 结果
 ----
-- 训练日志:  logs/default_<model>_<dataset>_trainer<N>_bs<..>_sl<..>_ep<..>_hd<..>_localFalse.log
+- 训练日志:  logs/<trainerstem>_<model>_<dataset>_trainer<N>_bs<..>_sl<..>_ep<..>_hd<..>.log
+  （trainerstem = --trainer 的文件名去掉 .py，如 dist_ddp / dist_jpgnn / dist_p3）
 - server 日志: logs/server_rank<r>.log
 - client stdout: logs/client_rank<r>.out
 """
@@ -59,8 +60,9 @@ def parse_args():
     p.add_argument('--grpc-port', type=int, default=18113, help='gRPC port of cache servers')
     p.add_argument('--dist-port', type=int, default=23451, help='torch.distributed rendezvous port')
     p.add_argument('--eval', action='store_true', help='enable test-set evaluation each epoch')
-    p.add_argument('--trainer', default='dgl_default.py',
-                   help='training entry script under repo root (e.g. dgl_default.py, dgl_jpgnn_trans.py)')
+    p.add_argument('--trainer', default='trainers/dist_ddp.py',
+                   help='training entry script under repo root '
+                        '(e.g. trainers/dist_ddp.py, trainers/dist_jpgnn.py, trainers/dist_p3.py)')
     p.add_argument('--keep-server', action='store_true', help='do not kill servers after run')
     return p.parse_args()
 
@@ -147,7 +149,7 @@ def main():
         print(f'=> partition already exists: {part_dir}')
 
     # 清理旧的 server / client 进程与 shm、以及 server_done.txt 遗留（否则多 server 抢同一 flag 文件会竞态退出）
-    subprocess.run(f'pkill -f "dist/server" ; pkill -f dgl_default.py ; rm -f /dev/shm/repgnn_shm* {DIST}/server_done.txt',
+    subprocess.run(f'pkill -f "dist/server" ; pkill -f "trainers/dist_" ; rm -f /dev/shm/repgnn_shm* {DIST}/server_done.txt',
                    shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
 

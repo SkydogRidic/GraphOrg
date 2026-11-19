@@ -19,4 +19,7 @@ data.xlsx
 log_analys.yaml
 *.png
 script_auto_server_client_tmp.py
-auto_test/script_auto_server_client_tmp_try.py
+deploy/script_auto_server_client_tmp_try.py
+# Go 缓存服务器编译产物与运行时遗留
+dist/server
+dist/server_done.txt

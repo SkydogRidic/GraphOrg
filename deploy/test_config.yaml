@@ -1,0 +1,53 @@
+# Set the IP addresses of the servers to deploy the cluster
+# 填各节点的内网 IP（顺序即分区编号：第 i 个 IP 持有 partition i）
+# WARNING: rewrite cache_group item in ./dist/conf/static_cache.yaml
+cluster_servers:
+  - "12.12.12.1" # node 0 (示例：单机模拟别名 IP；真实集群改为内网 IP)
+  - "12.12.12.2" # node 1
+  # - "10.0.0.3"  # 云集群示例
+  # - "10.0.0.4"
+
+# sshinfo（从本机能免交互 ssh 到所有节点；sshpass 用密码，或改用密钥后忽略此项）
+ssh_pswd: ""
+
+# Set the name of the client files to run (相对仓库根目录)
+client_files:
+  - "trainers/dist_ddp.py"    # 0 DDP 基线（每 worker 训本分区 seed + all-reduce）
+  - "trainers/dist_jpgnn.py"  # 1 JP-GNN 模型迁移（论文核心创新：搬模型不搬特征）
+  - "trainers/dist_p3.py"     # 2 P3 缓存（特征按维度切分；server 需 -cachetype p3）
+  # 消融/实验变体已归档到 experiments/trainers/，例如：
+  # - "experiments/trainers/dgl_jpgnn_trans_multiplenfs.py"  # 合并子树并去重
+  # - "experiments/trainers/dgl_jpgnn_trans_lessjp.py"       # 减少跳跃的机器数量
+  # - "experiments/trainers/dgl_trans_naive.py"              # 朴素迁移（通信微基准）
+# Choose the client file to run
+run_client_idx: 0
+
+# training parameters
+model_name: "gat"
+batch_size: 4096
+sampling: "2-2"
+n_epochs: 3
+learning_rate: 0.001
+cluster_build_port: "23451" # used by pytorch init_group
+grpc_port: "18113" # used for communication of cache server and client
+dataset: "ogbn_arxiv0" # WARNING: rewrite dataset item in ./dist/conf/static_cache.yaml; choices=['reddit0', 'ogbn_arxiv0', 'ogbn_products0']
+hidden_size: 256
+
+# statistic
+log: True # rewrite statistic item in static_cache.yaml
+# log: False
+eval: False
+# eval: False
+gputil: False
+utilinterval: 0.05
+lb: False
+
+# Set the name of the server files to run
+server_files:
+  - "static_cache.yaml"
+run_server_idx: 0 # Choose the client file to run
+cache_type: "static" # rewrite cache_type in static_cache.yaml file ['p3', 'static']
+multi_feat_file: false # each part has one feat file
+partition_type: "metis" # [metis, pg]
+
+ssh_port: "22" # 云主机默认 22；原上游集群为 2022
