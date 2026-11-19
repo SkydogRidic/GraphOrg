@@ -65,7 +65,8 @@ def parse_command_line_args():
 
 # 远程异步执行命令
 async def remote_run_command(ssh_pswd, serverip, cmd, remote_log_file, ssh_port):
-    ssh_cmd = f'sshpass -p {ssh_pswd} ssh -p {ssh_port} {serverip} "{cmd} > {remote_log_file} 2>&1 &"'
+    sshpass_prefix = f"sshpass -p {ssh_pswd!r} " if ssh_pswd else ""
+    ssh_cmd = f'{sshpass_prefix}ssh -p {ssh_port} {serverip} "{cmd} > {remote_log_file} 2>&1 &"'
     print(f"-> Start running {cmd} on remote {serverip} machine.")
     # 在远程机器异步执行后台命令
     process = await asyncio.create_subprocess_shell(
@@ -74,7 +75,8 @@ async def remote_run_command(ssh_pswd, serverip, cmd, remote_log_file, ssh_port)
     return process
 
 def remote_run_command_sync(ssh_pswd, serverip, cmd, ssh_port):
-    ssh_cmd = f'sshpass -p {ssh_pswd} ssh -p {ssh_port} {serverip} "bash -c \'{cmd}\'"'
+    sshpass_prefix = f"sshpass -p {ssh_pswd!r} " if ssh_pswd else ""
+    ssh_cmd = f'{sshpass_prefix}ssh -p {ssh_port} {serverip} "bash -c \'{cmd}\'"'
     print(f"--> Start running ' {cmd} ' on remote {serverip} machine.")
     # ssh到远程机器并执行命令
     os.system(ssh_cmd)
@@ -114,7 +116,8 @@ if args.servers_num != -1:
 
 # 复制 go server config file 到集群其他机器，确保server配置相同
 for serverip in cluster_servers:
-    scp_cmd = f"sshpass -p {ssh_pswd} scp -P {ssh_port} -o StrictHostKeyChecking=no {server_config_file} {serverip}:{server_config_file}"
+    sshpass_prefix = f"sshpass -p {ssh_pswd!r} " if ssh_pswd else ""
+    scp_cmd = f"{sshpass_prefix}scp -P {ssh_port} -o StrictHostKeyChecking=no {server_config_file} {serverip}:{server_config_file}"
     try:
         subprocess.call(scp_cmd, shell=True)
         print(
@@ -133,7 +136,7 @@ for serverip in cluster_servers:
     remote_log_file = os.path.join(log_dir, f"server_output_{serverip}.log")
     # 在每个节点异步执行 分图算法
     processes = []
-    cmd = f'source `which conda | xargs readlink -f | xargs dirname | xargs dirname`/bin/activate && conda activate repgnn && cd {os.path.abspath("../")} && python3 prepartition/{partition_type}.py --partition {len(cluster_servers)} --dataset ./dist/{dataset_path}'
+    cmd = f'cd {os.path.abspath("../")} && /root/miniconda3/envs/repgnn/bin/python3 prepartition/{partition_type}.py --partition {len(cluster_servers)} --dataset ./dist/{dataset_path}'
     p = multiprocessing.Process(target=remote_run_command_sync, args=(ssh_pswd, serverip, cmd, ssh_port))
     p.start()
     processes.append(p)
@@ -146,7 +149,9 @@ for serverip in cluster_servers:
     # 在每个节点异步执行 go run server.go 
     # -nodeip 显式指定本节点 IP：Go server 的自动探测只认 12.x.x.x 网段，
     # 真实集群（云内网 10.x/172.x/192.168.x）下必须显式传入，否则 server 识别不到自己
-    cmd = f'cd {exec_dir} && nohup `which go` run server.go -nodeip {serverip} -dataset {dataset_path} -cachegroup "{cache_group}" -cachetype {cache_type} -partition_type "{partition_type}" -rpcport {grpc_port}'
+    # 优先用预编译二进制 dist/server（只需 node0 编译一次）；没有才回退 go run
+    server_bin = './server' if os.path.exists(os.path.join(exec_dir, 'server')) else '`which go` run server.go'
+    cmd = f'cd {exec_dir} && nohup {server_bin} -nodeip {serverip} -dataset {dataset_path} -cachegroup "{cache_group}" -cachetype {cache_type} -partition_type "{partition_type}" -rpcport {grpc_port}'
     if statistic:
         cmd += f' -statistic'
     if multi_feat_file:

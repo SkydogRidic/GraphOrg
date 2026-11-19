@@ -70,7 +70,8 @@ def parse_test_config(confpath):
     )
 
 def remote_run_command(ssh_pswd, serverip, cmd, ssh_port):
-    ssh_cmd = f'sshpass -p {ssh_pswd} ssh -p {ssh_port} {serverip} "bash -c \'{cmd}\'"'
+    sshpass_prefix = f"sshpass -p {ssh_pswd!r} " if ssh_pswd else ""
+    ssh_cmd = f'{sshpass_prefix}ssh -p {ssh_port} {serverip} "bash -c \'{cmd}\'"'
     print(f"-> Start running ' {cmd} ' on remote {serverip} machine.")
     # 在远程机器执行命令
     result = subprocess.run(ssh_cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
@@ -166,7 +167,8 @@ if args.servers_num != -1:
 ip_interface_rank = {}  # key: serverip value:(interface, rank)
 cur_dir = os.path.dirname(os.path.abspath(__file__))
 for serverip in cluster_servers:
-    cmd = f'sshpass -p {ssh_pswd} ssh -p {ssh_port} {serverip} "cd {cur_dir} && source `which conda | xargs readlink -f | xargs dirname | xargs dirname`/bin/activate && conda activate repgnn &&python3 -c \'from getip import *; print(get_local_ip4_and_interface())\'"'
+    sshpass_prefix = f"sshpass -p {ssh_pswd!r} " if ssh_pswd else ""
+    cmd = f'{sshpass_prefix}ssh -p {ssh_port} {serverip} "cd {cur_dir} && /root/miniconda3/envs/repgnn/bin/python3 -c \'from getip import *; print(get_local_ip4_and_interface())\'"'
     output = subprocess.check_output(cmd, shell=True)
     ips_lst = eval(output.decode())  # convert output from byte to string and eval() it
     # ensure ip, interface, and rank
@@ -184,7 +186,7 @@ dataset_dir = os.path.join(os.path.abspath("../"), f'./dist/repgnn_data/{dataset
 processes = []
 for serverip in cluster_servers:
     interface, rank = ip_interface_rank[serverip]
-    env_cmd = f"source `which conda | xargs readlink -f | xargs dirname | xargs dirname`/bin/activate && conda activate repgnn && cd {client_dir} && export GLOO_SOCKET_IFNAME={interface}"
+    env_cmd = f"export PATH=/root/miniconda3/envs/repgnn/bin:\\$PATH && cd {client_dir} && export GLOO_SOCKET_IFNAME={interface}"
     cmd = f"{env_cmd} && export CUDA_VISIBLE_DEVICES=0 && time python3 {client_file_to_run} -mn {model_name} -bs {batch_size} -s {sampling} -ep {n_epochs} -lr {learning_rate} --dist-url 'tcp://{cluster_servers[0]}:{cluster_build_port}' --world-size {world_size} --rank {rank} --grpc-port {serverip}:{grpc_port} -d {dataset_dir} -hd {hidden_size} -wkr {world_size}"
     if log == True:
         cmd += " --log"
@@ -219,5 +221,6 @@ for serverip, (_, rank) in ip_interface_rank.items():
     if os.path.exists(dest_logs_path):
         shutil.rmtree(dest_logs_path)
     os.mkdir(dest_logs_path)
-    cmd = f'sshpass -p {ssh_pswd} scp -P {ssh_port} -o StrictHostKeyChecking=no {serverip}:{logs_file} {dest_logs_dir}/logs_rank{rank}/'
+    sshpass_prefix = f"sshpass -p {ssh_pswd!r} " if ssh_pswd else ""
+    cmd = f'{sshpass_prefix}scp -P {ssh_port} -o StrictHostKeyChecking=no {serverip}:{logs_file} {dest_logs_dir}/logs_rank{rank}/'
     os.system(cmd)

@@ -30,7 +30,8 @@ def parse_server_config(confpath):
 
 # 远程异步执行命令
 async def remote_run_command(ssh_pswd, serverip, cmd, ssh_port):
-    ssh_cmd = f'sshpass -p {ssh_pswd} ssh -p {ssh_port} {serverip} "{cmd}"'
+    sshpass_prefix = f"sshpass -p {ssh_pswd!r} " if ssh_pswd else ""
+    ssh_cmd = f'{sshpass_prefix}ssh -p {ssh_port} {serverip} "{cmd}"'
     print(f"Start running {cmd} on remote machine.")
     # 在远程机器异步执行后台命令
     process = await asyncio.create_subprocess_shell(

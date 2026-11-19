@@ -1,3 +1,9 @@
+import os
+import sys
+
+# 保证仓库根目录在 sys.path 中（本文件位于 trainers/ 下，可从任意工作目录启动）
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from rpc_client import distcache_pb2_grpc
 from rpc_client import distcache_pb2
 import grpc
@@ -208,7 +214,13 @@ def run(gpuid, ngpus_per_node, args, log_queue):
                     useful_fg_train_nid = useful_fg_train_nid.reshape(world_size, ntrain_per_gpu) # 每行表示一个gpu要训练的epoch train nid
                     print(f'rank: {args.rank} useful_fg_train_nid:{useful_fg_train_nid.shape}')
                     # 根据args.batch_size将每行切分为多个batch，然后转置，最终结果类似：array([[array([0, 1]), array([5, 6])], [array([2, 3]), array([7, 8])], [array([4]), array([9])]], dtype=object)；行数表示batch数量
-                    useful_fg_train_nid = np.apply_along_axis(split_fn, 1, useful_fg_train_nid).T
+                    # numpy>=1.24 的 apply_along_axis 不再接受 ragged 结果（每行末批更短会报
+                    # "inhomogeneous shape" ValueError），此处显式构造等价的 object 数组（形状 [批数, GPU数]）
+                    _rows = [split_fn(useful_fg_train_nid[_i]) for _i in range(useful_fg_train_nid.shape[0])]
+                    useful_fg_train_nid = np.empty((len(_rows[0]), len(_rows)), dtype=object)
+                    for _j, _r in enumerate(_rows):
+                        for _i, _c in enumerate(_r):
+                            useful_fg_train_nid[_i, _j] = _c
                     logging.debug(f'rank:{args.rank} useful_fg_train_nid.split.T:{useful_fg_train_nid}')
                     
                     ########## 确定该gpu在当前epoch中将要训练的所有sub-batch的nid，放入sub_batch_nid中，同时构建sub_batch_offsets，以备NeighborSamplerWithDiffBatchSz中使用 ###########
@@ -401,16 +413,16 @@ if __name__ == '__main__':
     datasetname = args.dataset.strip('/').split('/')[-1]
 
     # 写日志
-    log_dir = os.path.dirname(os.path.abspath(__file__))+'/logs'
+    log_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'logs')
     if not os.path.exists(log_dir):
         os.mkdir(log_dir)
     sampling_lst = args.sampling.split('-')
     if len(args.sampling.split('-')) > 10:
         fanout = sampling_lst[0]
         sampling_len = len(sampling_lst)
-        log_filename = os.path.join(log_dir, f'jpgnn_trans_{model_name}_{datasetname}_trainer{args.world_size}_bs{args.batch_size}_sl{fanout}x{sampling_len}_ep{args.epoch}_hd{args.hidden_size}.log')
+        log_filename = os.path.join(log_dir, f'dist_jpgnn_{model_name}_{datasetname}_trainer{args.world_size}_bs{args.batch_size}_sl{fanout}x{sampling_len}_ep{args.epoch}_hd{args.hidden_size}.log')
     else:
-        log_filename = os.path.join(log_dir, f'jpgnn_trans_{model_name}_{datasetname}_trainer{args.world_size}_bs{args.batch_size}_sl{args.sampling}_ep{args.epoch}_hd{args.hidden_size}.log')
+        log_filename = os.path.join(log_dir, f'dist_jpgnn_{model_name}_{datasetname}_trainer{args.world_size}_bs{args.batch_size}_sl{args.sampling}_ep{args.epoch}_hd{args.hidden_size}.log')
     if os.path.exists(log_filename):
         # # if_delete = input(f'{log_filename} has exists, whether to delete? [y/n] ')
         # if_delete = 'y'

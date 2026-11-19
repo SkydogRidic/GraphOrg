@@ -1,3 +1,9 @@
+import os
+import sys
+
+# 保证仓库根目录在 sys.path 中（本文件位于 trainers/ 下，可从任意工作目录启动）
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from rpc_client import distcache_pb2_grpc
 from rpc_client import distcache_pb2
 import grpc
@@ -386,16 +392,16 @@ if __name__ == '__main__':
     datasetname = args.dataset.strip('/').split('/')[-1]
 
     # 写日志
-    log_dir = os.path.dirname(os.path.abspath(__file__))+'/logs'
+    log_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'logs')
     if not os.path.exists(log_dir):
         os.mkdir(log_dir)
     sampling_lst = args.sampling.split('-')
     if len(args.sampling.split('-')) > 10:
         fanout = sampling_lst[0]
         sampling_len = len(sampling_lst)
-        log_filename = os.path.join(log_dir, f'p3_{model_name}_{datasetname}_trainer{args.world_size}_bs{args.batch_size}_sl{fanout}x{sampling_len}_ep{args.epoch}_hd{args.hidden_size}.log')
+        log_filename = os.path.join(log_dir, f'dist_p3_{model_name}_{datasetname}_trainer{args.world_size}_bs{args.batch_size}_sl{fanout}x{sampling_len}_ep{args.epoch}_hd{args.hidden_size}.log')
     else:
-        log_filename = os.path.join(log_dir, f'p3_{model_name}_{datasetname}_trainer{args.world_size}_bs{args.batch_size}_sl{args.sampling}_ep{args.epoch}_hd{args.hidden_size}.log')
+        log_filename = os.path.join(log_dir, f'dist_p3_{model_name}_{datasetname}_trainer{args.world_size}_bs{args.batch_size}_sl{args.sampling}_ep{args.epoch}_hd{args.hidden_size}.log')
     if os.path.exists(log_filename):
         # if_delete = input(f'{log_filename} has exists, whether to delete? [y/n] ')
         if_delete = 'y'
