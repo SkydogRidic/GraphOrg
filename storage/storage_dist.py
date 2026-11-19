@@ -61,10 +61,16 @@ class DistCacheClient:
         self.feats_chunk_size = self.getMaxNumDivisibleByXYAnd1024(self.feat_dim, 4)
         print(f'-> feats chunk size: {self.feats_chunk_size}')
 
-        # rm /dev/shm/repgnn_shm*
-        prefix = "repgnn_shm"
-        if any(filename.startswith(prefix) for filename in os.listdir("/dev/shm")):
-            os.system("rm " + os.path.join(" /dev/shm", prefix) + "*")
+        # per-node shm prefix: each cache server (one per node IP) writes to its
+        # own /dev/shm/repgnn_shm_<ip>_<ckid> namespace so that N servers on the
+        # same host do not collide (single-machine simulation of distributed).
+        self.server_ip = self.grpc_port.rsplit(':', 1)[0]
+        self.shm_base = '/dev/shm/repgnn_shm_' + self.server_ip + '_'
+
+        # rm /dev/shm/repgnn_shm_<ip>_*  (only this node's leftovers)
+        prefix = 'repgnn_shm_' + self.server_ip + '_'
+        if any(filename.startswith(prefix) for filename in os.listdir('/dev/shm')):
+            os.system('rm -f /dev/shm/' + prefix + '*')
 
     def ConstructNid2Pid(self, datasetpath, partition_num, partition_type, total_graph_nodes):
         # construct Nid2pid
@@ -99,23 +105,15 @@ class DistCacheClient:
                 tnid = tnid.tolist()
             with torch.autograd.profiler.record_function('fetch feat from cache server'):
             # # fetch features from cache server
-            
-            # # (non-stream method)
-            #     features = self.get_feats_from_server(tnid)
-            # with torch.autograd.profiler.record_function('convert byte features to float tensor'):
-            #     for name in self.dims:
-            #         frame[name].data = torch.frombuffer(features, dtype=torch.float32).reshape(len(tnid), self.feat_dim)
-            
-            # (stream method)
-                row_st_idx, row_ed_idx = 0, 0
-                for sub_features in self.get_stream_feats_from_server_v2(tnid):
+
+            # (non-stream method): get_stream_feats_from_server_v2 reorders the
+            # returned features by METIS partition (serids order), which does NOT
+            # match the original tnid order -> would feed permuted features to the
+            # model. The non-stream Get() returns features in the requested order.
+                features = self.get_feats_from_server(tnid)
+                with torch.autograd.profiler.record_function('convert byte features to float tensor'):
                     for name in self.dims:
-                        sub_tensor = torch.frombuffer(sub_features, dtype=torch.float32).reshape(-1, self.feat_dim)
-                        row_ed_idx += sub_tensor.shape[0]
-                        # print(f'sub_tensor dim0 size: {sub_tensor.shape[0]}')
-                        # frame[name].data = torch.cat((frame[name].data, sub_tensor), dim=0)
-                        frame[name][row_st_idx:row_ed_idx, :] = sub_tensor
-                        row_st_idx = row_ed_idx
+                        frame[name].data = torch.frombuffer(features, dtype=torch.float32).reshape(len(tnid), self.feat_dim)
             with torch.autograd.profiler.record_function('move feats from CPU to GPU'):
                 # move features from cpu memory to gpu memory
                 for name in self.dims:
@@ -396,7 +394,7 @@ class DistCacheClient:
         # print(f'err = {err}')
         if err!=None:
             # yield features block
-            filename_base = '/dev/shm/repgnn_shm'
+            filename_base = self.shm_base
             expected_byte_len = len(nids)*self.feat_dim*4 # float32
             expected_feat_chunks = (expected_byte_len -1 + self.feats_chunk_size) // self.feats_chunk_size
             last_ck_size = expected_byte_len % self.feats_chunk_size
@@ -449,7 +447,7 @@ class DistCacheClient:
         # print(f'err = {err}')
         if err!=None:
             # yield features block
-            filename_base = '/dev/shm/repgnn_shm'
+            filename_base = self.shm_base
             expected_byte_len = len(nids)*self.feat_dim*4 # float32
             expected_feat_chunks = (expected_byte_len -1 + self.feats_chunk_size) // self.feats_chunk_size
             last_ck_size = expected_byte_len % self.feats_chunk_size
@@ -566,11 +564,15 @@ class DistCacheClientP3:
 
         self.cnt = 0
 
-        # rm /dev/shm/repgnn_shm*
-        prefix = "repgnn_shm"
-        if any(filename.startswith(prefix) for filename in os.listdir("/dev/shm")):
-            os.system("rm " + os.path.join(" /dev/shm", prefix) + "*")
-        
+        # per-node shm prefix (single-machine simulation of distributed)
+        self.server_ip = self.grpc_port.rsplit(':', 1)[0]
+        self.shm_base = '/dev/shm/repgnn_shm_' + self.server_ip + '_'
+
+        # rm /dev/shm/repgnn_shm_<ip>_*  (only this node's leftovers)
+        prefix = 'repgnn_shm_' + self.server_ip + '_'
+        if any(filename.startswith(prefix) for filename in os.listdir('/dev/shm')):
+            os.system('rm -f /dev/shm/' + prefix + '*')
+
         # feat_len received from server
         self.feat_len = self.feat_dim // world_size if rank != world_size -1 else self.feat_dim // world_size + self.feat_dim % world_size
         self.feats_chunk_size = 4*1024*1024 # 4MB
@@ -693,7 +695,7 @@ class DistCacheClientP3:
         # print(f'err = {err}')
         if err!=None:
             # yield features block
-            filename_base = '/dev/shm/repgnn_shm'
+            filename_base = self.shm_base
             expected_byte_len = len(nids)*self.feat_dim*4 # float32
             expected_feat_chunks = (expected_byte_len -1 + self.feats_chunk_size) // self.feats_chunk_size
             last_ck_size = expected_byte_len % self.feats_chunk_size

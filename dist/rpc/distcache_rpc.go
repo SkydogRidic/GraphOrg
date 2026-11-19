@@ -3,6 +3,7 @@ package rpc
 import (
 	context "context"
 	"fmt"
+	"main/common"
 	"main/rpc/cache"
 	"main/services"
 	"os"
@@ -18,7 +19,12 @@ import (
 
 const MAX_CHUNK_SIZE int = 4 * 1024 * 1024
 
-const FILENAME_BASE string = "/dev/shm/repgnn_shm"
+// shmFilenameBase returns a per-node shared-memory filename prefix so that
+// multiple cache servers running on the same host (single-machine simulation
+// of the distributed setup) do not collide on /dev/shm/repgnn_shm<ckid>.
+func shmFilenameBase() string {
+	return "/dev/shm/repgnn_shm_" + common.GetCurrentNodeIP() + "_"
+}
 
 var cnt int = 0
 var mu_cnt sync.Mutex
@@ -70,29 +76,37 @@ func writeShmFiles(reply_chunks [][]byte, CHUNK_SIZE int) error {
 	mu_cnt.Lock()
 	defer mu_cnt.Unlock()
 	for ckid := 0; ckid < len(reply_chunks); ckid++ {
-		FILENAME := FILENAME_BASE + strconv.Itoa(cnt)
+		FILENAME := shmFilenameBase() + strconv.Itoa(cnt)
+		tmpFilename := FILENAME + ".tmp"
 		// log.Infof("-> to generate file: %v", FILENAME)
-		// 打开共享内存
+		// 等待客户端消费完上一个同名的 chunk 文件，且 tmp 文件不存在
 		var err error
 		for {
 			_, err = os.Stat(FILENAME)
 			if err == nil {
-				time.Sleep(time.Second)
-			} else {
-				break
+				time.Sleep(time.Millisecond * 5)
+				continue
 			}
+			_, err = os.Stat(tmpFilename)
+			if err == nil {
+				time.Sleep(time.Millisecond * 5)
+				continue
+			}
+			break
 		}
-		fd, err := syscall.Open(FILENAME, syscall.O_CREAT|syscall.O_RDWR, 0600)
+		// 先写入 tmp 文件，写完后再原子 rename 成最终文件名，
+		// 避免客户端在文件尺寸就绪（Ftruncate 零填充）而数据尚未 copy 完成时读到全零数据。
+		fd, err := syscall.Open(tmpFilename, syscall.O_CREAT|syscall.O_RDWR, 0600)
 		if err != nil {
 			fmt.Println(err)
 			return err
 		}
-		defer syscall.Close(fd)
 
 		// Truncate shared memory to the desired size
 		shm_size := int64(len(reply_chunks[ckid]))
 		err = syscall.Ftruncate(fd, shm_size)
 		if err != nil {
+			syscall.Close(fd)
 			fmt.Fprintf(os.Stderr, "Error truncating shared memory: %v\n", err)
 			return err
 		}
@@ -100,12 +114,19 @@ func writeShmFiles(reply_chunks [][]byte, CHUNK_SIZE int) error {
 		// 映射到用户空间
 		addr, err := syscall.Mmap(fd, 0, int(shm_size), syscall.PROT_READ|syscall.PROT_WRITE, syscall.MAP_SHARED)
 		if err != nil {
+			syscall.Close(fd)
 			panic(err)
 		}
-		defer syscall.Munmap(addr)
 
 		blockPtr := unsafe.Pointer(uintptr(unsafe.Pointer(&addr[0])))
 		copy((*[MAX_CHUNK_SIZE]byte)(blockPtr)[:], reply_chunks[ckid])
+		// 先 munmap 再 close，确保数据已落到页缓存（对同 inode 的共享映射可见）
+		syscall.Munmap(addr)
+		syscall.Close(fd)
+		if err := os.Rename(tmpFilename, FILENAME); err != nil {
+			fmt.Fprintf(os.Stderr, "Error renaming shm file: %v\n", err)
+			return err
+		}
 		// log.Infof("-> Written file: %v", FILENAME)
 		cnt += 1
 		// log.Infof("-> cnt+1, now cnt=: %v", cnt)

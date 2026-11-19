@@ -3,7 +3,6 @@ package rpc
 import (
 	"net"
 	"strconv"
-	"strings"
 
 	"main/common"
 
@@ -17,23 +16,7 @@ func Start() {
 
 func run_grpc_server() {
 	// 获取当前机器节点的ip地址
-	var curaddr = ""
-	addrs, err := net.InterfaceAddrs()
-	if err != nil {
-		log.Fatal("[rpc.go] Get IP addr err" + err.Error())
-	}
-
-	for _, address := range addrs {
-		// 检查ip地址判断是否回环地址
-		if ipnet, ok := address.(*net.IPNet); ok && !ipnet.IP.IsLoopback() {
-			if ipnet.IP.To4() != nil {
-				curaddr = ipnet.IP.String()
-				if strings.HasPrefix(curaddr, "12.") {
-					break
-				}
-			}
-		}
-	}
+	curaddr := common.GetCurrentNodeIP()
 	// lis, err := net.Listen("tcp", common.Config.Node+":"+strconv.Itoa(common.Config.Rpcport))
 	lis, err := net.Listen("tcp", curaddr+":"+strconv.Itoa(common.Config.Rpcport))
 	if err != nil {

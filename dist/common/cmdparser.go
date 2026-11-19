@@ -17,6 +17,7 @@ var (
 	statistic      *bool
 	partition_type      *string
 	multi_feat_file      *bool
+	nodeip               *string
 )
 
 func Parser() {
@@ -29,6 +30,7 @@ func Parser() {
 	partition_type = flag.String("partition_type", "metis", "graph partition type")
 	multi_feat_file = flag.Bool("multi_feat_file", false, "each part feat in one file or all feat in one file")
 	statistic = flag.Bool("statistic", false, "whether gathering server time information")
+	nodeip = flag.String("nodeip", "", "current node ip (override auto-detection, for single-machine simulation)")
 	
 
 	flag.Parse() // 解析命令行
@@ -60,6 +62,9 @@ func Parser() {
 	}
 	if *rpcPort != 0 {
 		Config.Rpcport = *rpcPort
+	}
+	if *nodeip != "" {
+		Config.Nodeip = *nodeip
 	}
 
 	// 根据cache_group解析出partition的个数

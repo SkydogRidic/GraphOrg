@@ -200,7 +200,7 @@ func (p3_cache *P3_cache_mng) Get(ids []int64) ([]byte, error) {
 			st_idx, ed_idx = int64(st)*p3_cache.feat_len, int64(st+1)*p3_cache.feat_len
 			copy(ret_features[st_idx:ed_idx], p3_cache.cache[local_hit_nid])
 		}
-		p3_cache.Local_feats_gather_time = append(p3_cache.Local_feats_gather_time, float32(time.Since(st_local_time)/time.Millisecond))
+		p3_cache.Local_feats_gather_time = append(p3_cache.Local_feats_gather_time, float32(time.Since(st_local_time).Seconds() * 1000.0))
 		// log.Infof("len of ret_features %v after Get", len(ret_features))
 		return encodeUnsafe(ret_features), nil
 	}

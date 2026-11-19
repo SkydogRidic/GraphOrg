@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"main/common"
-	"net"
 	"os"
 	"reflect"
 
@@ -53,25 +52,9 @@ func initDistCache(dc *DistCache) {
 	log.Infof("[distcache.go] Sorted ips_slice: %v", ips_slice)
 	dc.Ip_slice = ips_slice
 	// 获取当前机器节点的ip地址, 确定当前ip是第几个part
-	dc.Curaddr = ""
+	dc.Curaddr = common.GetCurrentNodeIP()
 	dc.PartIdx = -1
-	addrs, err := net.InterfaceAddrs()
-	if err != nil {
-		log.Fatal("[distcache.go] Get IP addr err" + err.Error())
-	}
-	log.Info("[distcache.go] addrs:", addrs)
-
-	for _, address := range addrs {
-		// 检查ip地址判断是否回环地址
-		if ipnet, ok := address.(*net.IPNet); ok && !ipnet.IP.IsLoopback() {
-			if ipnet.IP.To4() != nil {
-				dc.Curaddr = ipnet.IP.String()
-				if strings.HasPrefix(dc.Curaddr, "12.") {
-					break
-				}
-			}
-		}
-	}
+	log.Info("[distcache.go] curaddr:", dc.Curaddr)
 	for idx, addr := range ips_slice {
 		if addr == dc.Curaddr {
 			dc.PartIdx = int64(idx)

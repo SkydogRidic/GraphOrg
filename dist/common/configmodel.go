@@ -10,4 +10,5 @@ type Configmodel struct {
 	Statistic   bool // whether statistic hit ratio or not
 	Multi_feat_file   bool // feat in one file or each part one feat file
 	Partition_type string
+	Nodeip       string // current node ip (for single-machine simulation)
 }

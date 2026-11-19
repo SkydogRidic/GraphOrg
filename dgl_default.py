@@ -16,7 +16,7 @@ import data
 from dgl import DGLGraph
 from utils.help import Print
 import storage
-from model import gcn, graphsage, deep
+from model import gcn, graphsage
 from model import gat
 # from model.dgl_gat_nodeflow.model import gat_nodeflow as gat
 import logging
@@ -185,10 +185,12 @@ def run(gpu, ngpus_per_node, args, log_queue):
         # sampling_intlst = sampling_intlst + [sampling_intlst[-1]]
         # model = gat.GATNodeFlow(len(sampling_intlst)-1, featdim, [args.hidden_size], args.n_classes, sampling_intlst, args.dropout, args.dropout, True)
     elif args.model_name == 'deepergcn':
+        from model import deep  # 惰性导入，避免 gcn/gat 依赖 torch_geometric
         args.n_layers = len(sampling)
         args.in_feats = featdim
         model = deep.DeeperGCN(args)
     elif args.model_name == 'film':
+        from model import deep  # 惰性导入，避免 gcn/gat 依赖 torch_geometric
         model = deep.GNNFiLM(featdim, args.hidden_size, args.n_classes, len(sampling) + 1, args.dropout)
     loss_fn = torch.nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(
@@ -267,6 +269,9 @@ def run(gpu, ngpus_per_node, args, log_queue):
                     # print(f'Sub_iter nsize mean, max, min: {int(sum(each_sub_iter_nsize) / len(each_sub_iter_nsize))}, {max(each_sub_iter_nsize)}, {min(each_sub_iter_nsize)}')
                 # print(f'=> cur_epoch {epoch} finished on rank {args.rank}')
                 logging.info(f'=> cur_epoch {epoch} finished on rank {args.rank}')
+
+                _wn = sum(p.data.float().norm().item() for p in model.parameters())
+                logging.info(f'=> epoch {epoch} weight L2 norm: {_wn:.6f}')
 
                 if args.eval:
                     num_acc = 0  
@@ -394,7 +399,10 @@ if __name__ == '__main__':
         # # if_delete = input(f'{log_filename} has exists, whether to delete? [y/n] ')
         if_delete = 'y'
         if if_delete=='y' or if_delete=='Y':
-            os.remove(log_filename) # 删除已有日志，重新运行
+            try:
+                os.remove(log_filename) # 删除已有日志，重新运行
+            except FileNotFoundError:
+                pass  # 另一个 rank 已删除，单机多进程并行启动时的竞态
         # else:
         #     print('已经运行过，无需重跑，直接退出程序')
         #     sys.exit(-1) # 退出程序

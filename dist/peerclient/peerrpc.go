@@ -3,7 +3,6 @@ package peerclient
 import (
 	"main/common"
 	"main/rpc/cache"
-	"net"
 	"strconv"
 	"strings"
 
@@ -15,24 +14,9 @@ var GrpcClients map[string]cache.OperatorClient
 
 func Build() {
 	// 获取当前机器节点的ip地址, 确定当前ip是第几个part
-	Curaddr := ""
-	addrs, err := net.InterfaceAddrs()
-	if err != nil {
-		log.Fatal("[distcache.go] Get IP addr err" + err.Error())
-	}
-	log.Info("[distcache.go] addrs:", addrs)
+	Curaddr := common.GetCurrentNodeIP()
+	log.Info("[peerrpc.go] curaddr:", Curaddr)
 
-	for _, address := range addrs {
-		// 检查ip地址判断是否回环地址
-		if ipnet, ok := address.(*net.IPNet); ok && !ipnet.IP.IsLoopback() {
-			if ipnet.IP.To4() != nil {
-				Curaddr = ipnet.IP.String()
-				if strings.HasPrefix(Curaddr, "12.") {
-					break
-				}
-			}
-		}
-	}
 	// 建立针对其他server的rpc client
 	GrpcClients = make(map[string]cache.OperatorClient)
 	ips_slice := strings.Split(common.Config.Cache_group, ",")

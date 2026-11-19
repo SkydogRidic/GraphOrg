@@ -16,7 +16,7 @@ import data
 from dgl import DGLGraph
 from utils.help import Print
 import storage
-from model import gat, gcn, graphsage, deep
+from model import gat, gcn, graphsage
 from utils.ring_all_reduce_demo import allreduce
 from multiprocessing import Process, Queue
 from storage.storage_dist import DistCacheClient
@@ -162,10 +162,12 @@ def run(gpuid, ngpus_per_node, args, log_queue):
         model = gat.GATSampling(featdim, args.hidden_size, args.n_classes, len(
             sampling), F.relu, [2 for _ in range(len(sampling) + 1)] ,args.dropout, args.dropout)
     elif args.model_name == 'deepergcn':
+        from model import deep  # 惰性导入，避免 gcn/gat 依赖 torch_geometric
         args.n_layers = len(sampling)
         args.in_feats = featdim
         model = deep.DeeperGCN(args)
     elif args.model_name == 'film':
+        from model import deep  # 惰性导入，避免 gcn/gat 依赖 torch_geometric
         model = deep.GNNFiLM(featdim, args.hidden_size, args.n_classes, len(sampling) + 1, args.dropout)
     loss_fn = torch.nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(
@@ -195,7 +197,7 @@ def run(gpuid, ngpus_per_node, args, log_queue):
             return np.split(a, np.arange(args.batch_size, len(a), args.batch_size)) # 例如a=[0,1, ..., 9]，bs=3，那么切割的结果是[0,1,2], [3,4,5], [6,7,8], [9]
     
     #################### GNN训练 ####################
-    with torch.autograd.profiler.profile(enabled=(gpuid == 0), use_cuda=True, with_stack=True) as prof:
+    with torch.autograd.profiler.profile(enabled=False, use_cuda=True) as prof:
         with torch.autograd.profiler.record_function('total epochs time'):
             for epoch in range(args.epoch):
                 with torch.autograd.profiler.record_function('train data prepare'):
@@ -311,7 +313,8 @@ def run(gpuid, ngpus_per_node, args, log_queue):
                     logging.info(f'Epoch: {epoch}, Test Accuracy {num_acc / len(test_nid)}')
     if args.eval:
         logging.info(f'Max acc:{max_acc}')
-    logging.info(prof.key_averages().table(sort_by='cuda_time_total'))
+    if prof is not None:
+        logging.info(prof.key_averages().table(sort_by='cuda_time_total'))
     logging.info(
         f'wait sampler total time: {sum(wait_sampler)}, total sub_iters: {len(wait_sampler)}, avg sub_iter time:{sum(wait_sampler)/len(wait_sampler)}')
     if args.gputil:

@@ -128,8 +128,11 @@ func init_static_cache_mng(dc *DistCache) *Static_cache_mng {
 	log.Infof("[static_cache.go] max chunk size %v B.", static_cache.MaxChunkSize)
 
 	// preallocate ret_features
-	static_cache.Ret_features = make([]float32, 8000*10*10*10*int(static_cache.Feature_dim))
-	static_cache.RemoteRet_features = make([]float32, 8000*10*10*10*int(static_cache.Feature_dim))
+	// 原实现按 batch=8000 / fanout=10 的 3 层采样预分配 8000*10*10*10 个节点，
+	// 单机模拟时内存不足以支撑 4 个 server 各约 8GB。这里放宽到 400000 个节点，
+	// 覆盖 --eval 时对整个 test 集(42336)做 3 跳 fanout=2 采样的最大层 42336*2^3≈338688。
+	static_cache.Ret_features = make([]float32, 400000*int(static_cache.Feature_dim))
+	static_cache.RemoteRet_features = make([]float32, 400000*int(static_cache.Feature_dim))
 	log.Info("[static_cache.go] Ret_features and RemoteRet_features are pre-allocated")
 
 	return &static_cache
@@ -272,7 +275,7 @@ func (static_cache *Static_cache_mng) Get(ids []int64) ([]byte, error) {
 			copy(static_cache.Ret_features[st_idx:ed_idx], static_cache.cache[local_hit_nid])
 			// copy(ret_features[st_idx:ed_idx], static_cache.cache[local_hit_nid])
 		}
-		static_cache.Local_feats_gather_time = append(static_cache.Local_feats_gather_time, float32(time.Since(st_local_time)/time.Millisecond))
+		static_cache.Local_feats_gather_time = append(static_cache.Local_feats_gather_time, float32(time.Since(st_local_time).Seconds() * 1000.0))
 
 		// 发起peerServerGet请求(从本地id开始++并循回)，将收到的结果进行整理，得到ids的feature，返回结果
 		total_server := int64(len(DCRuntime.Ip_slice))
@@ -303,7 +306,7 @@ func (static_cache *Static_cache_mng) Get(ids []int64) ([]byte, error) {
 				// copy(ret_features[dst_st_idx:dst_ed_idx], fetched_featurs[src_st_idx:src_ed_idx])
 			}
 		}
-		static_cache.Remote_feats_gather_time = append(static_cache.Remote_feats_gather_time, float32(time.Since(st_remote_time)/time.Millisecond))
+		static_cache.Remote_feats_gather_time = append(static_cache.Remote_feats_gather_time, float32(time.Since(st_remote_time).Seconds() * 1000.0))
 		return encodeUnsafe(static_cache.Ret_features[:len(ids)*int(static_cache.Feature_dim)]), nil
 		// return encodeUnsafe(ret_features), nil
 	}
@@ -417,7 +420,7 @@ func (static_cache *Static_cache_mng) FastGet(serids []int64, seplen []int64) ([
 			// copy(ret_features[st_idx:ed_idx], static_cache.cache[local_hit_nid])
 			ret_id += 1
 		}
-		static_cache.Local_feats_gather_time = append(static_cache.Local_feats_gather_time, float32(time.Since(st_local_time)/time.Millisecond))
+		static_cache.Local_feats_gather_time = append(static_cache.Local_feats_gather_time, float32(time.Since(st_local_time).Seconds() * 1000.0))
 
 		// 发起peerServerGet请求(从本地id开始++并循回)，将收到的结果进行整理，得到ids的feature，返回结果
 		total_server := int64(len(DCRuntime.Ip_slice))
@@ -457,7 +460,7 @@ func (static_cache *Static_cache_mng) FastGet(serids []int64, seplen []int64) ([
 			}
 			copy(static_cache.Ret_features[dst_st_idx:dst_ed_idx], fetched_featurs)
 		}
-		static_cache.Remote_feats_gather_time = append(static_cache.Remote_feats_gather_time, float32(time.Since(st_remote_time)/time.Millisecond))
+		static_cache.Remote_feats_gather_time = append(static_cache.Remote_feats_gather_time, float32(time.Since(st_remote_time).Seconds() * 1000.0))
 		return encodeUnsafe(static_cache.Ret_features[:len(serids)*int(static_cache.Feature_dim)]), nil
 		// return encodeUnsafe(ret_features), nil
 	}

@@ -20,11 +20,13 @@ func init() {
 }
 
 func checkAndDeleteFile(fileName string) error {
-	if _, err := os.Stat(fileName); err == nil {
-		err = os.Remove(fileName)
-		if err != nil {
-			return err
-		}
+	// 幂等删除：多 server 同时启动时共享同一个 flag 文件，可能出现
+	// "Stat 存在 → Remove 时已被他人删除" 的竞态；忽略 not-exist 即可，不视为致命错误。
+	err := os.Remove(fileName)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	if err == nil {
 		fmt.Printf("Deleted file: %s\n", fileName)
 	}
 	return nil
