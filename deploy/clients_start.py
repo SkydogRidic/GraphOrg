@@ -47,6 +47,9 @@ def parse_test_config(confpath):
         # ssh info
         ssh_pswd = data['ssh_pswd']
         ssh_port = data['ssh_port']
+
+        # 实验模块开关透传（如 "--micrograph louvain -pt wmetis --jp off"），缺省为空
+        extra_args = data.get('extra_args', '')
     return (
         len(cluster_servers),
         cluster_servers,
@@ -67,6 +70,7 @@ def parse_test_config(confpath):
         utilinterval,
         ssh_port,
         lb,
+        extra_args,
     )
 
 def remote_run_command(ssh_pswd, serverip, cmd, ssh_port):
@@ -130,7 +134,8 @@ auto_test_file = './test_config.yaml'
     gputil,
     utilinterval,
     ssh_port,
-    lb
+    lb,
+    extra_args
 ) = parse_test_config(auto_test_file)
 
 # 覆写 yaml 中定义的值，方便批量执行client命令
@@ -192,6 +197,8 @@ for serverip in cluster_servers:
         cmd += " --log"
     if evalu == True:
         cmd += " --eval"
+    if extra_args:
+        cmd += f" {extra_args}"   # 实验模块开关透传（test_config.yaml: extra_args）
     if gputil == True:
         cmd += " --gputil"
     if utilinterval != None:

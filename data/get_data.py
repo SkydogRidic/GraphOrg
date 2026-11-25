@@ -118,7 +118,9 @@ def get_feat_from_server(g, nids, embed_name):
   return cpu_frame[embed_name]
 
 def get_partition_results(dataset, methodname, partitions, rank):
-  if methodname == "metis" or methodname == "pagraph":
-    part_result_folder = os.path.join(dataset, f"{partitions}_{methodname}")
+  # 加法扩展：除 metis/pagraph 外，任何存在对应目录的划分类型（如 wmetis）都可读，
+  # 原两种类型的行为不变
+  part_result_folder = os.path.join(dataset, f"{partitions}_{methodname}")
+  if methodname == "metis" or methodname == "pagraph" or os.path.exists(part_result_folder):
     part_id = np.load(os.path.join(part_result_folder, f"{rank}.npy"))
     return part_id

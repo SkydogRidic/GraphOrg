@@ -34,6 +34,7 @@ import argparse
 import glob
 import os
 import re
+import shlex
 import signal
 import socket
 import subprocess
@@ -64,6 +65,9 @@ def parse_args():
                    help='training entry script under repo root '
                         '(e.g. trainers/dist_ddp.py, trainers/dist_jpgnn.py, trainers/dist_p3.py)')
     p.add_argument('--keep-server', action='store_true', help='do not kill servers after run')
+    p.add_argument('--extra', default='', type=str,
+                   help='追加给训练入口的原始参数字符串，如 '
+                        '"--micrograph louvain -pt wmetis --jp off"（实验模块开关透传）')
     return p.parse_args()
 
 
@@ -149,7 +153,10 @@ def main():
         print(f'=> partition already exists: {part_dir}')
 
     # 清理旧的 server / client 进程与 shm、以及 server_done.txt 遗留（否则多 server 抢同一 flag 文件会竞态退出）
-    subprocess.run(f'pkill -f "dist/server" ; pkill -f "trainers/dist_" ; rm -f /dev/shm/repgnn_shm* {DIST}/server_done.txt',
+    # 方括号模式避免 pkill 匹配到执行自己的 shell（否则第二条 pkill 与 rm 不会执行，
+    # 留下孤儿 spawn_main 进程占用 23451 端口，导致后续运行 init_process_group EADDRINUSE）
+    subprocess.run(f'pkill -f "dist/[s]erver" ; pkill -f "trainers/[d]ist_" ; '
+                   f'pkill -f "spawn_[m]ain" ; rm -f /dev/shm/repgnn_shm* {DIST}/server_done.txt',
                    shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
 
@@ -203,6 +210,8 @@ def main():
                '--log']
         if args.eval:
             cmd.append('--eval')
+        if args.extra:
+            cmd.extend(shlex.split(args.extra))
         outf = open(os.path.join(LOGS, f'client_rank{r}.out'), 'w')
         p = subprocess.Popen(cmd, cwd=REPO, stdout=outf, stderr=subprocess.STDOUT, env=env)
         clients.append((r, ip, p))

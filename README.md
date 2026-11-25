@@ -16,7 +16,9 @@ LeapGNN-Advanced/
 ├── trainers/               # 分布式训练入口（方式二），由 scripts/local_dist.py 或 deploy/ 拉起
 │   ├── dist_ddp.py         #   DDP 基线：每 worker 训本分区 seed + all-reduce 梯度
 │   ├── dist_jpgnn.py       #   JP-GNN 模型迁移（论文核心创新：搬模型不搬特征）
-│   └── dist_p3.py          #   P3 缓存变体（特征按维度切分，server 需 -cachetype p3）
+│   ├── dist_p3.py          #   P3 缓存变体（特征按维度切分，server 需 -cachetype p3）
+│   └── dist_exp.py         #   ★ 实验组合入口：-pt/--micrograph/--jp 等开关做对比/消融/敏感性
+├── micrograph/             # ★ 创新点二：有约束 Louvain + 静态社区微图采样器
 ├── scripts/                # 单机入口
 │   ├── local_single.py     #   方式一：单卡直读 npy，无 server（自包含训练脚本）
 │   ├── local_dist.py       #   方式二：单机模拟分布式（N 个 Go server + N 个训练进程）★
@@ -32,7 +34,7 @@ LeapGNN-Advanced/
 ├── storage/                # 取特征抽象层：storage_dist(gRPC) / storage_local(直读) / storage_naive
 ├── rpc_client/             # gRPC proto + Python stub
 ├── model/                  # GCN / GAT / GraphSAGE（采样版）；deep/ 需 PyG，惰性导入
-├── data/  prepartition/    # 数据集格式化、预处理；METIS 分区
+├── data/  prepartition/    # 数据集格式化、预处理；METIS 分区（metis 基线 / wmetis 共邻加权=创新点一）
 ├── utils/  common/         # 日志、日志分析、计时等工具
 ├── docs/                   # 文档（见下）
 ├── reference_logs/         # 上游集群参考跑日志（精度对照用）
@@ -46,6 +48,7 @@ LeapGNN-Advanced/
 |------|------|
 | [docs/single_gpu_reproduction.md](docs/single_gpu_reproduction.md) | **单机复现主文档**：原理、数据流、指标含义、复现结果、代码索引 |
 | [docs/multi_node_guide.md](docs/multi_node_guide.md) | **多节点上云指南**：租节点配置建议、逐节点部署、启动、限带宽、验收 |
+| [docs/innovations.md](docs/innovations.md) | **两个创新点**（共邻加权 METIS / Louvain 静态微图）的模块地图、开关、实验矩阵与首轮验证 |
 | [docs/progress_report.md](docs/progress_report.md) | 阶段工作报告（复现指标汇总表） |
 | [docs/upstream_readme_zh.md](docs/upstream_readme_zh.md) / [upstream_readme_en.md](docs/upstream_readme_en.md) / [upstream_readme_old.md](docs/upstream_readme_old.md) | 上游 LeapGNN 仓库原 README（存档） |
 
