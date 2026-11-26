@@ -98,15 +98,19 @@ def ecc_edge_weights(adj_coo, degree_budget=2_000_000, approx=0):
     return ei, ej, ecc
 
 
-def ecc_to_metis_eweights(adj_coo, scale=1000, **kw):
+def ecc_to_metis_eweights(adj_coo, scale=1000, alpha=0.0, **kw):
     """把 ECC 转成 METIS 整数边权（≥1），按"有向邻接表条目"顺序返回。
 
     邻接表构造方式与 prepartition/metis.py 完全一致（tmp_dict[r].add(c) 的去重出邻接），
     保证加权版与基线版输入图同构、仅权重不同。
+    alpha: 底权参数，w = max(1, round(scale*(ecc+alpha)/(1+alpha)))；alpha=0 为纯 ECC，
+    alpha>0 给低 ECC 边（如 hub 星形臂）保留底权，避免被 METIS 当作"便宜边"优先切断。
     返回 (adjacency_list, eweights_nested, stats)：eweights_nested[i] 与 adjacency_list[i] 逐位对应。
     """
     n = adj_coo.shape[0]
     ei, ej, ecc = ecc_edge_weights(adj_coo, **kw)
+    if alpha > 0:
+        ecc = (ecc + alpha) / (1.0 + alpha)
     # 无向 ECC 查表（双向）
     keys = ei.astype(np.int64) * n + ej
     order = np.argsort(keys)

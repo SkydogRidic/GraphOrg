@@ -65,6 +65,9 @@ def parse_args():
                    help='training entry script under repo root '
                         '(e.g. trainers/dist_ddp.py, trainers/dist_jpgnn.py, trainers/dist_p3.py)')
     p.add_argument('--keep-server', action='store_true', help='do not kill servers after run')
+    p.add_argument('--partition-type', default='metis', type=str,
+                   help='Go 缓存服务器使用的分区类型（须与训练入口 -pt 一致，如 wmetis）；'
+                        '不一致会导致 server 缓存与 client nid2pid 错配、miss 虚高')
     p.add_argument('--extra', default='', type=str,
                    help='追加给训练入口的原始参数字符串，如 '
                         '"--micrograph louvain -pt wmetis --jp off"（实验模块开关透传）')
@@ -169,7 +172,7 @@ def main():
                '-dataset', dataset_rel,
                '-cachegroup', cache_group,
                '-cachetype', 'static',
-               '-partition_type', 'metis',
+               '-partition_type', args.partition_type,
                '-rpcport', str(args.grpc_port),
                '-statistic']
         logf = open(os.path.join(LOGS, f'server_rank{i}.log'), 'w')

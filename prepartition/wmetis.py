@@ -30,10 +30,14 @@ def main():
     parser.add_argument("--dataset", type=str, required=True)
     parser.add_argument("--partition", type=int, default=2)
     parser.add_argument("--scale", type=int, default=1000, help="ECC->整数权重的放大倍数")
+    parser.add_argument("--alpha", type=float, default=0.0,
+                        help="底权参数：w=round(scale*(ecc+alpha)/(1+alpha))；>0 保 hub 星形臂底权")
+    parser.add_argument("--tag", type=str, default="wmetis",
+                        help="产物目录名后缀：dist_True/{N}_{tag}/（调参扫网格用）")
     parser.add_argument("--approx", type=int, default=0, help=">0 时抽样估计共邻数（采样次数）")
     args = parser.parse_args()
 
-    save_folder = os.path.join(args.dataset, f"dist_True/{args.partition}_wmetis")
+    save_folder = os.path.join(args.dataset, f"dist_True/{args.partition}_{args.tag}")
     if os.path.exists(save_folder):
         print(f'-> Folder {save_folder} exists, exit (delete it to re-partition)')
         sys.exit(0)
@@ -43,7 +47,7 @@ def main():
 
     print('-> computing ECC edge weights ...')
     adjacency_list, ew_nested, stats = ecc.ecc_to_metis_eweights(
-        adj, scale=args.scale, approx=args.approx)
+        adj, scale=args.scale, alpha=args.alpha, approx=args.approx)
     print(f'-> ECC stats: {stats}')
 
     # xadj/adjncy/eweights（pymetis 用 eweights 时要求 C-like 输入）

@@ -118,7 +118,8 @@ def run(gpuid, ngpus_per_node, args, log_queue):
     ntrain_per_gpu = int(fg_train_nid.shape[0] / world_size)
     test_nid = np.nonzero(fg_test_mask)[0].astype(np.int64)
     val_nid = np.nonzero(fg_val_mask)[0].astype(np.int64)
-    fg_labels = torch.from_numpy(fg_labels).type(torch.LongTensor)
+    fg_labels = torch.from_numpy(fg_labels).type(torch.FloatTensor if 'proteins' in args.dataset
+                                                   else torch.LongTensor)
     fg = DGLGraph(fg_adj, readonly=True)
     torch.distributed.barrier()
 
@@ -138,8 +139,11 @@ def run(gpuid, ngpus_per_node, args, log_queue):
         args.n_classes = 3
     elif 'reddit' in args.dataset:
         args.n_classes = 41
+    elif 'proteins' in args.dataset:
+        args.n_classes = 122      # 多标签二分类（BCE + micro-F1）
     else:
         raise Exception("ERRO: Unsupported dataset.")
+    multi = 'proteins' in args.dataset
 
     use_mg = (args.micrograph == 'louvain')
     if use_mg:
@@ -167,7 +171,7 @@ def run(gpuid, ngpus_per_node, args, log_queue):
                 sampling), F.relu, [2 for _ in range(len(sampling) + 1)], args.dropout, args.dropout)
         else:
             raise Exception('khop path supports gcn/graphsage/gat')
-    loss_fn = torch.nn.CrossEntropyLoss()
+    loss_fn = torch.nn.BCEWithLogitsLoss() if multi else torch.nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.weight_decay, eps=1e-5)
     model.cuda(gpuid)
     model = torch.nn.parallel.DistributedDataParallel(model, device_ids=[gpuid])
@@ -303,7 +307,19 @@ def run(gpuid, ngpus_per_node, args, log_queue):
 
                 if args.eval:
                     num_acc = 0
+                    tp = fp = fn = 0.0
                     model.eval()
+
+                    def _score(pred, batch_labels):
+                        nonlocal tp, fp, fn, num_acc
+                        if multi:
+                            pb = (pred > 0).float()
+                            tp += (pb * batch_labels).sum().item()
+                            fp += (pb * (1 - batch_labels)).sum().item()
+                            fn += ((1 - pb) * batch_labels).sum().item()
+                        else:
+                            num_acc += (pred.argmax(dim=1) == batch_labels).sum().cpu().item()
+
                     if not use_mg:
                         for nf in dgl.contrib.sampling.NeighborSampler(fg, len(test_nid),
                                                                       expand_factor=int(sampling[0]),
@@ -318,7 +334,7 @@ def run(gpuid, ngpus_per_node, args, log_queue):
                                 pred = model(nf)
                                 batch_nids = nf.layer_parent_nid(-1)
                                 batch_labels = fg_labels[batch_nids].cuda(args.gpu)
-                                num_acc += (pred.argmax(dim=1) == batch_labels).sum().cpu().item()
+                                _score(pred, batch_labels)
                     else:
                         with torch.no_grad():
                             for s0 in range(0, len(test_nid), 1024):
@@ -330,9 +346,10 @@ def run(gpuid, ngpus_per_node, args, log_queue):
                                 out_idx = torch.from_numpy(mg['seeds_local']).cuda(gpuid)
                                 pred = model(feat, ei, nw, out_idx)
                                 batch_labels = fg_labels[chunk].cuda(args.gpu)
-                                num_acc += (pred.argmax(dim=1) == batch_labels).sum().cpu().item()
-                    max_acc = max(num_acc / len(test_nid), max_acc)
-                    logging.info(f'Epoch: {epoch}, Test Accuracy {num_acc / len(test_nid)}')
+                                _score(pred, batch_labels)
+                    score = (2 * tp / max(2 * tp + fp + fn, 1e-9)) if multi else num_acc / len(test_nid)
+                    max_acc = max(score, max_acc)
+                    logging.info(f'Epoch: {epoch}, Test Accuracy {score}')
     if args.eval:
         logging.info(f'Max acc:{max_acc}')
     if prof is not None:
@@ -361,8 +378,9 @@ def parse_args_func(argv):
     parser.add_argument('-cs', '--cache-size', default=0, type=int)
     parser.add_argument('-ckpt', '--ckpt-path', default='/dev/shm', type=str)
     # ===== 模块开关（消融/对比/敏感性实验入口）=====
-    parser.add_argument('-pt', '--partition-type', default='metis', choices=['metis', 'wmetis'],
-                        help='图划分模块：metis=基线 / wmetis=共邻加权 METIS（创新点一）')
+    parser.add_argument('-pt', '--partition-type', default='metis',
+                        help='图划分模块：metis=基线 / wmetis=共邻加权 METIS（创新点一）/ '
+                             '其它任意已存在的 dist_True/{N}_<tag> 目录名（调参网格用）')
     parser.add_argument('--micrograph', default='khop', choices=['khop', 'louvain'],
                         help='微图生成模块：khop=基线动态采样 / louvain=静态社区微图（创新点二）')
     parser.add_argument('--jp', default='on', choices=['on', 'off'],

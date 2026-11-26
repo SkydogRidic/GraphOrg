@@ -167,7 +167,7 @@ save(fig, 'fig_micrograph.pdf')
 # ---------- 图8：本地四组合早期对比 ----------
 fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.5))
 comb = ['khop\n+METIS', 'khop\n+wMETIS', 'louvain\n+METIS', 'louvain\n+wMETIS']
-acc = [41.5, 38.9, 42.1, 51.5]
+acc = [41.5, 42.9, 42.1, 50.3]
 wall = [10, 10, 69, 70]
 cols = [C_BASE, C_W, C_L, '#8172B3']
 b = axes[0].bar(comb, acc, color=cols)
