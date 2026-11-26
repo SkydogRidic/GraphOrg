@@ -1,0 +1,7 @@
+load full graph adj, type: <class 'scipy.sparse._coo.coo_matrix'>
+-> start metis partition
+-> end metis partition
+write partition nid ./dist/repgnn_data/ogbn_proteins0/dist_True/4_metis/0.npy file  done
+write partition nid ./dist/repgnn_data/ogbn_proteins0/dist_True/4_metis/1.npy file  done
+write partition nid ./dist/repgnn_data/ogbn_proteins0/dist_True/4_metis/2.npy file  done
+write partition nid ./dist/repgnn_data/ogbn_proteins0/dist_True/4_metis/3.npy file  done

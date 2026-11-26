@@ -17,8 +17,10 @@ if [ ${#PEERS[@]} -eq 0 ]; then echo "no peers found (check test_config.yaml / r
 for ip in "${PEERS[@]}"; do
   echo "== sync -> $ip"
   rsync -az --delete \
-    --exclude logs --exclude 'logs_rank*' --exclude 'dist/repgnn_data' \
+    --exclude artifacts --exclude 'dist/repgnn_data' \
     --exclude 'dist/server_done.txt' --exclude '__pycache__' --exclude '*.pyc' \
     "$REPO/" "root@$ip:$REPO/"
+  # 训练器/服务器日志目录不随代码同步（--exclude artifacts），远端需自行存在
+  ssh -o StrictHostKeyChecking=accept-new "root@$ip" "mkdir -p $REPO/artifacts/logs"
 done
 echo "done: ${PEERS[*]}"

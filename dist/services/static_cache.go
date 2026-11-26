@@ -104,7 +104,12 @@ func init_static_cache_mng(dc *DistCache) *Static_cache_mng {
 			log.Fatal(err)
 		}
 		log.Info("[static_cache.go] Read features done.")
-		log.Infof("[static_cache.go] features[67210][0] = %v, features[29053][0] = %v.", features[67210*128], features[29053*128])
+		// 修复（2026-11-27）：原调试行硬编码 features[67210*128]（128=arxiv 特征维），
+		// 在低维数据集（ogbn-proteins dim=8，len(features)=1060272）上索引越界 panic，server 无法启动。
+		// 改为按实际维度打印首元素，不再依赖任何特定数据集的形状。
+		if len(features) > 0 {
+			log.Infof("[static_cache.go] features[0][0] = %v, feat_dim = %v, len(features) = %v.", features[0], shape[1], len(features))
+		}
 
 		// 初始化填充点的feature到缓存
 		start := time.Now()

@@ -219,8 +219,8 @@ for serverip in cluster_servers:
 for p in processes:
     p.join()
 
-# 把远程服务器上 logs 目录中的 *.log 文件都拷贝到本地
-logs_dir = os.path.join(os.path.dirname(cur_dir), 'logs')
+# 把远程服务器上 artifacts/logs 目录中的 *.log 文件都拷贝到本地（artifacts/logs_rank<N>/）
+logs_dir = os.path.join(os.path.dirname(cur_dir), 'artifacts', 'logs')
 logs_file = logs_dir + '/*.log'
 dest_logs_dir = os.path.dirname(logs_dir)
 for serverip, (_, rank) in ip_interface_rank.items():

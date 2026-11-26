@@ -1,0 +1,163 @@
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 3 --grpc-port 192.168.16.5:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_proteins0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt wmetis --mg-border off --util-interval 0.1 ' on remote 192.168.16.5 machine.
+
+Traceback (most recent call last):
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 432, in <module>
+    main(ngpus_per_node)
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 73, in main
+    mp.spawn(run, nprocs=ngpus_per_node, args=(ngpus_per_node, args, log_queue))
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 282, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 238, in start_processes
+    while not context.join():
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 189, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 76, in _wrap
+    fn(i, *args)
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 126, in run
+    cache_client = DistCacheClient(args.grpc_port, args.gpu, args.log)
+  File "/root/LeapGNN-Advanced/src/storage/storage_dist.py", line 50, in __init__
+    self.feat_dim = self.get_feat_dim()
+  File "/root/LeapGNN-Advanced/src/storage/storage_dist.py", line 373, in get_feat_dim
+    response = self.stub.DCSubmit(distcache_pb2.DCRequest(
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/grpc/_channel.py", line 1159, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/grpc/_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:192.168.16.5:18113: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"failed to connect to all addresses; last error: UNKNOWN: ipv4:192.168.16.5:18113: Failed to connect to remote host: Connection refused", grpc_status:14}"
+>
+
+
+real	0m9.710s
+user	0m10.233s
+sys	0m1.486s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 1 --grpc-port 192.168.16.3:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_proteins0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt wmetis --mg-border off --util-interval 0.1 ' on remote 192.168.16.3 machine.
+
+Traceback (most recent call last):
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 432, in <module>
+    main(ngpus_per_node)
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 73, in main
+    mp.spawn(run, nprocs=ngpus_per_node, args=(ngpus_per_node, args, log_queue))
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 282, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 238, in start_processes
+    while not context.join():
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 189, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 76, in _wrap
+    fn(i, *args)
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 126, in run
+    cache_client = DistCacheClient(args.grpc_port, args.gpu, args.log)
+  File "/root/LeapGNN-Advanced/src/storage/storage_dist.py", line 50, in __init__
+    self.feat_dim = self.get_feat_dim()
+  File "/root/LeapGNN-Advanced/src/storage/storage_dist.py", line 373, in get_feat_dim
+    response = self.stub.DCSubmit(distcache_pb2.DCRequest(
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/grpc/_channel.py", line 1159, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/grpc/_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:192.168.16.3:18113: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"failed to connect to all addresses; last error: UNKNOWN: ipv4:192.168.16.3:18113: Failed to connect to remote host: Connection refused"}"
+>
+
+
+real	0m9.710s
+user	0m10.248s
+sys	0m1.568s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 2 --grpc-port 192.168.16.4:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_proteins0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt wmetis --mg-border off --util-interval 0.1 ' on remote 192.168.16.4 machine.
+
+Traceback (most recent call last):
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 432, in <module>
+    main(ngpus_per_node)
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 73, in main
+    mp.spawn(run, nprocs=ngpus_per_node, args=(ngpus_per_node, args, log_queue))
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 282, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 238, in start_processes
+    while not context.join():
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 189, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 76, in _wrap
+    fn(i, *args)
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 126, in run
+    cache_client = DistCacheClient(args.grpc_port, args.gpu, args.log)
+  File "/root/LeapGNN-Advanced/src/storage/storage_dist.py", line 50, in __init__
+    self.feat_dim = self.get_feat_dim()
+  File "/root/LeapGNN-Advanced/src/storage/storage_dist.py", line 373, in get_feat_dim
+    response = self.stub.DCSubmit(distcache_pb2.DCRequest(
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/grpc/_channel.py", line 1159, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/grpc/_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:192.168.16.4:18113: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"failed to connect to all addresses; last error: UNKNOWN: ipv4:192.168.16.4:18113: Failed to connect to remote host: Connection refused", grpc_status:14}"
+>
+
+
+real	0m9.709s
+user	0m10.311s
+sys	0m1.470s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 0 --grpc-port 192.168.16.2:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_proteins0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt wmetis --mg-border off --util-interval 0.1 ' on remote 192.168.16.2 machine.
+
+Traceback (most recent call last):
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 432, in <module>
+    main(ngpus_per_node)
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 73, in main
+    mp.spawn(run, nprocs=ngpus_per_node, args=(ngpus_per_node, args, log_queue))
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 282, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 238, in start_processes
+    while not context.join():
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 189, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/torch/multiprocessing/spawn.py", line 76, in _wrap
+    fn(i, *args)
+  File "/root/LeapGNN-Advanced/src/trainers/dist_exp.py", line 126, in run
+    cache_client = DistCacheClient(args.grpc_port, args.gpu, args.log)
+  File "/root/LeapGNN-Advanced/src/storage/storage_dist.py", line 50, in __init__
+    self.feat_dim = self.get_feat_dim()
+  File "/root/LeapGNN-Advanced/src/storage/storage_dist.py", line 373, in get_feat_dim
+    response = self.stub.DCSubmit(distcache_pb2.DCRequest(
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/grpc/_channel.py", line 1159, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/grpc/_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:192.168.16.2:18113: Failed to connect to remote host: Connection refused"
+	debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"failed to connect to all addresses; last error: UNKNOWN: ipv4:192.168.16.2:18113: Failed to connect to remote host: Connection refused"}"
+>
+
+
+real	0m9.707s
+user	0m10.412s
+sys	0m1.479s
+
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 192.168.16.2 port 22
+  编排墙钟: 12s, end 2026-11-27 05:55:58

@@ -1,6 +1,8 @@
 import os
 import sys
-sys.path.append('./')
+_repgnn_src = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _repgnn_src not in sys.path:
+    sys.path.insert(0, _repgnn_src)
 import dgl
 from dgl import DGLGraph
 import torch

@@ -1,0 +1,13 @@
+load full graph adj: (132534, 132534) nnz: 79122504
+-> computing ECC edge weights ...
+-> ECC stats: {'n_edges_undirected': 39561252, 'mean_ecc': 0.001053658271116356, 'max_ecc': 30.0, 'lookup_miss': 0}
+-> start weighted metis partition
+-> weighted metis done, reported cut = 7502131
+-> wmetis partition metrics: {'edge_cut': 9788110, 'ecc_cut': 5314.812606989065}
+-> baseline metis metrics   : {'edge_cut': 8770238, 'ecc_cut': 10051.85796700661}
+-> edge_cut 变化: 8770238 -> 9788110 (+11.6%)
+-> ecc_cut  变化: 10051.9 -> 5314.8 (-47.1%)
+write partition nid ./dist/repgnn_data/ogbn_proteins0/dist_True/4_wmetis/0.npy done (33133 nodes)
+write partition nid ./dist/repgnn_data/ogbn_proteins0/dist_True/4_wmetis/1.npy done (33134 nodes)
+write partition nid ./dist/repgnn_data/ogbn_proteins0/dist_True/4_wmetis/2.npy done (33134 nodes)
+write partition nid ./dist/repgnn_data/ogbn_proteins0/dist_True/4_wmetis/3.npy done (33133 nodes)

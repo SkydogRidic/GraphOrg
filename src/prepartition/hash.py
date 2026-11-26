@@ -1,7 +1,9 @@
 
 from utils import get_sub_graph
-import sys
-sys.path.append('./')
+import sys, os
+_repgnn_src = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _repgnn_src not in sys.path:
+    sys.path.insert(0, _repgnn_src)
 import data
 import os
 
@@ -11,9 +13,6 @@ import torch
 import numpy as np
 import scipy.sparse as spsp
 import argparse
-
-
-sys.path.append('./')
 
 
 if __name__ == "__main__":

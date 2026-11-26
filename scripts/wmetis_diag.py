@@ -16,10 +16,9 @@ import argparse
 import numpy as np
 import scipy.sparse as spsp
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'prepartition'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src'))
 import data  # noqa: E402
-import ecc   # noqa: E402
+from prepartition import ecc   # noqa: E402
 
 
 def main():

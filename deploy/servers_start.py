@@ -128,7 +128,8 @@ for serverip in cluster_servers:
 
 # 在远程服务器上后台异步运行 server.go
 exec_dir = os.path.abspath('../dist')
-log_dir = os.path.abspath('../logs')
+log_dir = os.path.abspath('../artifacts/logs')
+os.makedirs(log_dir, exist_ok=True)
 cache_group = ','.join(cluster_servers)
 
 print(f'\n=> 开始分割 graph，准备分布式训练')
@@ -136,7 +137,7 @@ for serverip in cluster_servers:
     remote_log_file = os.path.join(log_dir, f"server_output_{serverip}.log")
     # 在每个节点异步执行 分图算法
     processes = []
-    cmd = f'cd {os.path.abspath("../")} && /root/miniconda3/envs/repgnn/bin/python3 prepartition/{partition_type}.py --partition {len(cluster_servers)} --dataset ./dist/{dataset_path}'
+    cmd = f'cd {os.path.abspath("../")} && /root/miniconda3/envs/repgnn/bin/python3 src/prepartition/{partition_type}.py --partition {len(cluster_servers)} --dataset ./dist/{dataset_path}'
     p = multiprocessing.Process(target=remote_run_command_sync, args=(ssh_pswd, serverip, cmd, ssh_port))
     p.start()
     processes.append(p)

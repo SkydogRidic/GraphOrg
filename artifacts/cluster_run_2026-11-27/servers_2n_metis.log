@@ -1,0 +1,16 @@
+-> /root/LeapGNN-Advanced/deploy/../dist/conf/static_cache.yaml has been sent to 192.168.16.2 on the same dir.
+-> /root/LeapGNN-Advanced/deploy/../dist/conf/static_cache.yaml has been sent to 192.168.16.3 on the same dir.
+
+=> 开始分割 graph，准备分布式训练
+-> Folder path ./dist/./repgnn_data/ogbn_arxiv0/dist_True/2_metis 已经存在，分图算法退出
+--> Start running ' cd /root/LeapGNN-Advanced && /root/miniconda3/envs/repgnn/bin/python3 src/prepartition/metis.py --partition 2 --dataset ./dist/./repgnn_data/ogbn_arxiv0 ' on remote 192.168.16.2 machine.
+load full graph adj, type: <class 'scipy.sparse._coo.coo_matrix'>
+-> start metis partition
+-> end metis partition
+write partition nid ./dist/./repgnn_data/ogbn_arxiv0/dist_True/2_metis/0.npy file  done
+write partition nid ./dist/./repgnn_data/ogbn_arxiv0/dist_True/2_metis/1.npy file  done
+--> Start running ' cd /root/LeapGNN-Advanced && /root/miniconda3/envs/repgnn/bin/python3 src/prepartition/metis.py --partition 2 --dataset ./dist/./repgnn_data/ogbn_arxiv0 ' on remote 192.168.16.3 machine.
+
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.

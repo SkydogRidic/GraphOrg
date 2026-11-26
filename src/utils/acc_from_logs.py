@@ -73,8 +73,8 @@ def print_results(results):
         print()  # 空行分隔不同组
 
 # 指定日志文件所在的目录（默认：仓库根目录下的 reference_logs/，即上游参考跑日志）
-log_directory = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                             'reference_logs')
+log_directory = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                             'artifacts', 'reference_logs')
 
 # 调用函数并打印结果
 if __name__ == "__main__":

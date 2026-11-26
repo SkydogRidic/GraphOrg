@@ -1,0 +1,20 @@
+-> /root/LeapGNN-Advanced/deploy/../dist/conf/static_cache.yaml has been sent to 192.168.16.2 on the same dir.
+-> /root/LeapGNN-Advanced/deploy/../dist/conf/static_cache.yaml has been sent to 192.168.16.3 on the same dir.
+-> /root/LeapGNN-Advanced/deploy/../dist/conf/static_cache.yaml has been sent to 192.168.16.4 on the same dir.
+-> /root/LeapGNN-Advanced/deploy/../dist/conf/static_cache.yaml has been sent to 192.168.16.5 on the same dir.
+
+=> 开始分割 graph，准备分布式训练
+-> Folder ./dist/./repgnn_data/ogbn_arxiv0/dist_True/4_wmetis exists, exit (delete it to re-partition)
+--> Start running ' cd /root/LeapGNN-Advanced && /root/miniconda3/envs/repgnn/bin/python3 src/prepartition/wmetis.py --partition 4 --dataset ./dist/./repgnn_data/ogbn_arxiv0 ' on remote 192.168.16.2 machine.
+-> Folder ./dist/./repgnn_data/ogbn_arxiv0/dist_True/4_wmetis exists, exit (delete it to re-partition)
+--> Start running ' cd /root/LeapGNN-Advanced && /root/miniconda3/envs/repgnn/bin/python3 src/prepartition/wmetis.py --partition 4 --dataset ./dist/./repgnn_data/ogbn_arxiv0 ' on remote 192.168.16.3 machine.
+-> Folder ./dist/./repgnn_data/ogbn_arxiv0/dist_True/4_wmetis exists, exit (delete it to re-partition)
+--> Start running ' cd /root/LeapGNN-Advanced && /root/miniconda3/envs/repgnn/bin/python3 src/prepartition/wmetis.py --partition 4 --dataset ./dist/./repgnn_data/ogbn_arxiv0 ' on remote 192.168.16.4 machine.
+-> Folder ./dist/./repgnn_data/ogbn_arxiv0/dist_True/4_wmetis exists, exit (delete it to re-partition)
+--> Start running ' cd /root/LeapGNN-Advanced && /root/miniconda3/envs/repgnn/bin/python3 src/prepartition/wmetis.py --partition 4 --dataset ./dist/./repgnn_data/ogbn_arxiv0 ' on remote 192.168.16.5 machine.
+
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.

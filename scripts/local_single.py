@@ -30,7 +30,7 @@ import dgl
 from dgl import DGLGraph
 
 # 确保能找到上层模块
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 import data
 from model import gcn, graphsage, gat as gat_model
@@ -112,7 +112,7 @@ def main():
     dataset_path = os.path.abspath(args.dataset)
 
     # ---------- 设置日志 ----------
-    log_dir = os.path.join(os.path.dirname(__file__), '..', 'logs')
+    log_dir = os.path.join(os.path.dirname(__file__), '..', 'artifacts', 'logs')
     os.makedirs(log_dir, exist_ok=True)
 
     dataset_short = os.path.basename(dataset_path)

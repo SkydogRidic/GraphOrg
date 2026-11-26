@@ -140,7 +140,8 @@ def run(gpuid, ngpus_per_node, args, log_queue):
     elif 'reddit' in args.dataset:
         args.n_classes = 41
     elif 'proteins' in args.dataset:
-        args.n_classes = 122      # 多标签二分类（BCE + micro-F1）
+        args.n_classes = 112      # 多标签二分类（BCE + micro-F1）；ogbn-proteins 官方 112 个 0/1 标签
+                                  # （原硬编码 122 与数据不符，2026-11-27 依据 raw/node-label.csv.gz 实测修正）
     else:
         raise Exception("ERRO: Unsupported dataset.")
     multi = 'proteins' in args.dataset
@@ -411,9 +412,9 @@ if __name__ == '__main__':
     model_name = args.model_name
     datasetname = args.dataset.strip('/').split('/')[-1]
 
-    log_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'logs')
+    log_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'artifacts', 'logs')
     if not os.path.exists(log_dir):
-        os.mkdir(log_dir)
+        os.makedirs(log_dir, exist_ok=True)
     tag = f'mg{args.micrograph}_pt{args.partition_type}_jp{args.jp}'
     if args.micrograph == 'louvain':
         tag += f'_r{args.louvain_resolution}_nm{args.nmax_mult}_b{args.mg_border}'

@@ -1,0 +1,15 @@
+/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/root/miniconda3/envs/repgnn/lib/python3.9/site-packages/ogb/nodeproppred/dataset.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  loaded_dict = torch.load(pre_processed_file_path)
+-> loading NodePropPredDataset from DGL library
+-> end
+-> dataset name: ogbn-proteins #vertex: 132534 #edges: 79122504
+-> multi-label dataset: labels shape (132534, 112)
+-> Created dir name: ./dist/repgnn_data/ogbn_proteins0
+-> Save labels into ./dist/repgnn_data/ogbn_proteins0/labels.npy
+-> Save pp files into ./dist/repgnn_data/ogbn_proteins0/pp.txt
+Traceback (most recent call last):
+  File "/root/LeapGNN-Advanced/src/data/ogb_fmt.py", line 63, in <module>
+    cur_len = len(data[0]['node_feat'][0])
+TypeError: 'NoneType' object is not subscriptable

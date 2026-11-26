@@ -16,7 +16,7 @@ def parse_args_func(argv):
 
 if __name__ == '__main__':
     args = parse_args_func(None)
-    directed = {'ogbn-arxiv': 1, 'ogbn-papers100M': 1, 'ogbn-products': 0}
+    directed = {'ogbn-arxiv': 1, 'ogbn-papers100M': 1, 'ogbn-products': 0, 'ogbn-proteins': 0}
     # label = pd.read_csv(osp.join('/home/qhy/gnn/repgnn/dataset/ogbn_arxiv/raw', 'node-label.csv.gz'), compression='gzip', header = None).values.T.astype(np.int64)
     # print(label)
 
@@ -31,9 +31,15 @@ if __name__ == '__main__':
     edge_num = len(data[0]['edge_index'][0])
     print(f'-> dataset name: {args.name} #vertex: {node_num} #edges: {edge_num}')
 
-    labels = np.zeros(node_num,dtype=np.float32)
-    for i in range(0,node_num):
-        labels[i] = data[1][i]
+    # 加法扩展：多标签数据集（ogbn-proteins，每节点 112 维 0/1 向量）→ 稠密矩阵 (N, C)；
+    # 单标签数据集（arxiv/products 等，标量类别 id）行为不变
+    if np.ndim(data[1][0]) == 0:
+        labels = np.zeros(node_num,dtype=np.float32)
+        for i in range(0,node_num):
+            labels[i] = data[1][i]
+    else:
+        labels = np.asarray(data[1], dtype=np.float32)
+        print(f'-> multi-label dataset: labels shape {labels.shape}')
 
     dataset_name = args.name.replace('-','_')
     # labels = np.load(osp.join(osp.join(setpath, dataset_name), 'raw/node-label.npz'))['node_label']
@@ -54,9 +60,20 @@ if __name__ == '__main__':
     print(f'-> Save pp files into {ppath}')
 
     featpath = osp.join(savepath,'feat.npy')
-    cur_len = len(data[0]['node_feat'][0])
-    new_array = np.empty(data[0]['node_feat'].shape,dtype="float32")
-    new_array[:] = data[0]['node_feat']
+    node_feat = data[0]['node_feat']
+    if node_feat is None:
+        # 加法扩展（2026-11-27）：无节点特征的数据集（ogbn-proteins）→ 8 维边特征按行均值聚合到节点
+        # （OGB 官方基线做法；edge_index 中每条无向边有双向两份，行均值天然聚合两个方向）
+        print('-> node_feat is None; aggregating edge_feat to nodes (row mean)')
+        ef = np.asarray(data[0]['edge_feat'], dtype=np.float64)
+        src = data[0]['edge_index'][0]
+        acc = np.zeros((node_num, ef.shape[1]), dtype=np.float64)
+        np.add.at(acc, src, ef)
+        deg = np.bincount(src, minlength=node_num).astype(np.float64).clip(min=1)
+        node_feat = (acc / deg[:, None]).astype(np.float32)
+    cur_len = len(node_feat[0])
+    new_array = np.empty(node_feat.shape,dtype="float32")
+    new_array[:] = node_feat
     print('-> original features dim:', len(new_array[0]), 'dtype:', new_array.dtype)
     if args.len <= 0:
         pass

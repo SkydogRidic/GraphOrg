@@ -1,0 +1,9 @@
+=> Generating adj matrix according pp.txt in: ./dist/repgnn_data/ogbn_proteins0/adj.npz...
+=> max_nid:132533 min_nid:0
+=> # of vertex: 132534 # of edges: 79122504
+=> Saving adj.npz done into ./dist/repgnn_data/ogbn_proteins0/adj.npz
+=> Generating train/val/test masks in: ./dist/repgnn_data/ogbn_proteins0...
+
+=> Split dataset with train_len = 86147, val_len = 13253, test_len = 33134
+
+Done.

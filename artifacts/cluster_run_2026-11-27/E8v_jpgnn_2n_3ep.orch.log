@@ -1,0 +1,27 @@
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_jpgnn.py -mn gcn -bs 512 -s 2-2 -ep 3 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 2 --rank 0 --grpc-port 192.168.16.2:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 2 --log --eval --util-interval 0.1 ' on remote 192.168.16.2 machine.
+fg_train_nid: 110072 ntrain_per_GPU: 55036
+-> feats chunk size: 4194304
+Got feature dim from server: 128
+rank: 0 useful_fg_train_nid:(2, 55036)
+rank: 0 useful_fg_train_nid:(2, 55036)
+rank: 0 useful_fg_train_nid:(2, 55036)
+
+
+real	0m23.821s
+user	0m19.910s
+sys	0m2.927s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_jpgnn.py -mn gcn -bs 512 -s 2-2 -ep 3 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 2 --rank 1 --grpc-port 192.168.16.3:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 2 --log --eval --util-interval 0.1 ' on remote 192.168.16.3 machine.
+fg_train_nid: 110072 ntrain_per_GPU: 55036
+-> feats chunk size: 4194304
+Got feature dim from server: 128
+rank: 1 useful_fg_train_nid:(2, 55036)
+rank: 1 useful_fg_train_nid:(2, 55036)
+rank: 1 useful_fg_train_nid:(2, 55036)
+
+
+real	0m23.850s
+user	0m19.990s
+sys	0m2.760s
+
+  编排墙钟: 25s, end 2026-11-27 01:14:08

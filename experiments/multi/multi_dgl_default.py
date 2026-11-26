@@ -1,5 +1,5 @@
 import sys
-sys.path.append('..')
+sys.path.append('../src')
 from rpc_client import distcache_pb2_grpc
 from rpc_client import distcache_pb2
 import grpc

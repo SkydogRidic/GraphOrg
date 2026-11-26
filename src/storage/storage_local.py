@@ -1,6 +1,6 @@
 import os
 import sys
-sys.path.append(os.path.dirname(os.path.dirname(__file__))) # repgnn
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))  # src/
 
 import numpy as np
 import torch
@@ -23,8 +23,8 @@ class LocalCacheClient:
         partgnid_npy_filepath = os.path.join(datasetpath, f'dist_True/{self.nodes}_metis')
         if not os.path.exists(partgnid_npy_filepath):
             try:
-                os.system(f"python3 prepartition/metis.py --partition {self.nodes} --dataset {self.datasetpath}")
-                print(f"EXECUTE python3 prepartition/metis.py --partition {self.nodes} --dataset {self.datasetpath} DONE")
+                os.system(f"python3 src/prepartition/metis.py --partition {self.nodes} --dataset {self.datasetpath}")
+                print(f"EXECUTE python3 src/prepartition/metis.py --partition {self.nodes} --dataset {self.datasetpath} DONE")
             except Exception as e:
                 raise Exception(f"Failed to execute metis.py, error: {e}")
         

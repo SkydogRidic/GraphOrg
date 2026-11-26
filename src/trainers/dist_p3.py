@@ -392,9 +392,9 @@ if __name__ == '__main__':
     datasetname = args.dataset.strip('/').split('/')[-1]
 
     # 写日志
-    log_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'logs')
+    log_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'artifacts', 'logs')
     if not os.path.exists(log_dir):
-        os.mkdir(log_dir)
+        os.makedirs(log_dir, exist_ok=True)
     sampling_lst = args.sampling.split('-')
     if len(args.sampling.split('-')) > 10:
         fanout = sampling_lst[0]

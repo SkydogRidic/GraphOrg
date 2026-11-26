@@ -24,10 +24,10 @@ Go server 通过扫描网卡自动探测"自己"的 IP。但单机上所有别�
 
 结果
 ----
-- 训练日志:  logs/<trainerstem>_<model>_<dataset>_trainer<N>_bs<..>_sl<..>_ep<..>_hd<..>.log
+- 训练日志:  artifacts/logs/<trainerstem>_<model>_<dataset>_trainer<N>_bs<..>_sl<..>_ep<..>_hd<..>.log
   （trainerstem = --trainer 的文件名去掉 .py，如 dist_ddp / dist_jpgnn / dist_p3）
-- server 日志: logs/server_rank<r>.log
-- client stdout: logs/client_rank<r>.out
+- server 日志: artifacts/logs/server_rank<r>.log
+- client stdout: artifacts/logs/client_rank<r>.out
 """
 
 import argparse
@@ -43,7 +43,7 @@ import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(REPO, 'dist')
-LOGS = os.path.join(REPO, 'logs')
+LOGS = os.path.join(REPO, 'artifacts', 'logs')
 PYTHON = '/root/miniconda3/envs/repgnn/bin/python'
 
 
@@ -61,9 +61,9 @@ def parse_args():
     p.add_argument('--grpc-port', type=int, default=18113, help='gRPC port of cache servers')
     p.add_argument('--dist-port', type=int, default=23451, help='torch.distributed rendezvous port')
     p.add_argument('--eval', action='store_true', help='enable test-set evaluation each epoch')
-    p.add_argument('--trainer', default='trainers/dist_ddp.py',
+    p.add_argument('--trainer', default='src/trainers/dist_ddp.py',
                    help='training entry script under repo root '
-                        '(e.g. trainers/dist_ddp.py, trainers/dist_jpgnn.py, trainers/dist_p3.py)')
+                        '(e.g. src/trainers/dist_ddp.py, src/trainers/dist_jpgnn.py, src/trainers/dist_exp.py)')
     p.add_argument('--keep-server', action='store_true', help='do not kill servers after run')
     p.add_argument('--partition-type', default='metis', type=str,
                    help='Go 缓存服务器使用的分区类型（须与训练入口 -pt 一致，如 wmetis）；'
@@ -150,7 +150,7 @@ def main():
     part_dir = os.path.join(dataset_abs, f'dist_True/{args.nodes}_metis')
     if not os.path.exists(part_dir):
         print(f'=> generating {args.nodes}-way METIS partition ...')
-        subprocess.run([PYTHON, os.path.join(REPO, 'prepartition/metis.py'),
+        subprocess.run([PYTHON, os.path.join(REPO, 'src/prepartition/metis.py'),
                         '--partition', str(args.nodes), '--dataset', dataset_abs], check=True)
     else:
         print(f'=> partition already exists: {part_dir}')
@@ -236,7 +236,7 @@ def main():
     ok = all(c == 0 for c in exit_codes)
 
     # ---------- 4. 汇总日志 ----------
-    log_dir = os.path.join(REPO, 'logs')
+    log_dir = os.path.join(REPO, 'artifacts', 'logs')
     prefix = os.path.splitext(os.path.basename(args.trainer))[0].replace('dgl_', '')
     candidates = sorted(glob.glob(os.path.join(log_dir, f'{prefix}*.log')), key=os.path.getmtime)
     train_log = candidates[-1] if candidates else None
@@ -244,7 +244,7 @@ def main():
         print(f'\n=> 训练日志: {train_log}')
         summarize(train_log, train_wall)
     else:
-        print(f'\n=> 未找到训练日志（前缀 {prefix}_），请查看 logs/ 目录')
+        print(f'\n=> 未找到训练日志（前缀 {prefix}_），请查看 artifacts/logs/ 目录')
 
     # ---------- 5. 清理 ----------
     if not args.keep_server:

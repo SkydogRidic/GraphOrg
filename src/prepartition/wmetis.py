@@ -15,7 +15,6 @@ Go server 与 storage 层按 partition_type 字符串拼路径，故 -partition_
 import sys
 import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 import argparse
 import numpy as np
