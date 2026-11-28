@@ -156,7 +156,8 @@ def run(gpu, ngpus_per_node, args, log_queue):
     # cache_client = NaiveCacheClient(args.grpc_port, args.gpu, args.log,args.rank, args.dataset)
     cache_client = DistCacheClient(args.grpc_port, args.gpu, args.log)
     cache_client.Reset()
-    cache_client.ConstructNid2Pid(args.dataset, args.world_size, 'metis', len(fg_train_mask))
+    # 2026-11-27：分区类型开放为参数（架构梯级实验 L0+① 需要；默认 metis 行为不变）
+    cache_client.ConstructNid2Pid(args.dataset, args.world_size, args.partition_type, len(fg_train_mask))
     featdim = cache_client.feat_dim
     print(f'Got feature dim from server: {featdim}')
 
@@ -315,6 +316,8 @@ def parse_args_func(argv):
     parser = argparse.ArgumentParser(description='GNN Training')
     parser.add_argument('-d', '--dataset', default="/data/cwj/pagraph/gendemo",
                         type=str, help='training dataset name')
+    parser.add_argument('-pt', '--partition-type', default='metis', type=str,
+                        help='图划分类型（metis 基线 / wmetis 共邻加权；须与 server 的 -partition_type 一致）')
     parser.add_argument('-s', '--sampling', default="2-2-2",
                         type=str, help='neighborhood sampling method parameters')
     parser.add_argument('-hd', '--hidden-size', default=256,
