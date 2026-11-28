@@ -1,0 +1,468 @@
+[2026-11-28 09:46:30] ===== 矩阵链启动：ogbn_arxiv0，seed 42/43/44，bw {none,1g}，10ep，--eval-full =====
+[2026-11-28 09:46:35] START L0_s42 (idx=0 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+[2026-11-28 10:08:12] ===== 矩阵链启动：ogbn_arxiv0，seed 42/43/44，bw {none,1g}，10ep，--eval-full =====
+[2026-11-28 10:08:17] START L0_s42 (idx=0 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L0_s42 rc=0 wall=111s
+2026-11-28 10:09:12,542 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5040035902402155
+2026-11-28 10:09:15,041 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 4376261 / 5877848 = 0.7445345643507624
+2026-11-28 10:09:16,590 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.503483950209037
+2026-11-28 10:10:09,703 - INFO - Rank 0 | Max acc:0.5040035902402155
+[2026-11-28 10:10:20] END L0_s42 rc=0
+[2026-11-28 10:10:40] START L0g_s42 (idx=0 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L0g_s42 rc=0 wall=122s
+2026-11-28 10:11:46,370 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4831943689916621
+2026-11-28 10:11:49,032 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 4376085 / 5877324 = 0.7445709986381557
+2026-11-28 10:11:51,553 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.49129602947776174
+2026-11-28 10:12:44,553 - INFO - Rank 0 | Max acc:0.49129602947776174
+tc off
+[2026-11-28 10:12:56] END L0g_s42 rc=0
+[2026-11-28 10:13:16] START L1_s42 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L1_s42 rc=0 wall=71s
+2026-11-28 10:14:29,730 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.48841438930486336
+2026-11-28 10:14:34,236 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2882700 / 6195232 = 0.46530945088093556
+2026-11-28 10:14:35,797 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.48591066915464015
+2026-11-28 10:14:35,797 - INFO - Rank 0 | Max acc:0.48841438930486336
+[2026-11-28 10:15:38] ===== 矩阵链 v2 启动（seed-major + 断点续跑）：ogbn_arxiv0，seed 42/43/44，bw {none,1g}，10ep，--eval-full =====
+[2026-11-28 10:15:38] ---- seed 42 块开始 ----
+[2026-11-28 10:15:38] SKIP L0_s42（快照已存在，续跑跳过）
+[2026-11-28 10:15:38] SKIP L0g_s42（快照已存在，续跑跳过）
+[2026-11-28 10:15:38] SKIP L1_s42（快照已存在，续跑跳过）
+[2026-11-28 10:15:44] ensure_servers: 重建 servers (metis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-28 10:16:15] START L1g_s42 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L1g_s42 rc=0 wall=80s
+2026-11-28 10:17:37,358 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.503838250230295
+2026-11-28 10:17:41,613 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2883824 / 6194748 = 0.4655272498574599
+2026-11-28 10:17:44,152 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5066254103975246
+2026-11-28 10:17:44,152 - INFO - Rank 0 | Max acc:0.5066254103975246
+tc off
+[2026-11-28 10:17:48] END L1g_s42 rc=0
+[2026-11-28 10:18:08] START L2_s42 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L2_s42 rc=0 wall=71s
+2026-11-28 10:19:21,707 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4863358291801497
+2026-11-28 10:19:26,142 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2885019 / 6198542 = 0.465435097479375
+2026-11-28 10:19:27,671 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.48491862909511774
+2026-11-28 10:19:27,671 - INFO - Rank 0 | Max acc:0.4863358291801497
+[2026-11-28 10:19:31] END L2_s42 rc=0
+[2026-11-28 10:19:51] START L2g_s42 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L2g_s42 rc=0 wall=82s
+2026-11-28 10:21:14,628 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4736046484162789
+2026-11-28 10:21:19,074 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2883754 / 6195051 = 0.465493181573485
+2026-11-28 10:21:21,570 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.4703450882207053
+2026-11-28 10:21:21,570 - INFO - Rank 0 | Max acc:0.4736046484162789
+tc off
+[2026-11-28 10:21:26] END L2g_s42 rc=0
+[2026-11-28 10:21:50] START L125_s42 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+[2026-11-28 10:23:48] ===== 矩阵链 v2 启动（seed-major + 断点续跑）：ogbn_arxiv0，seed 42，bw {none,1g}，10ep，--eval-full =====
+[2026-11-28 10:23:48] ---- seed 42 块开始 ----
+[2026-11-28 10:23:48] SKIP L0_s42（快照已存在，续跑跳过）
+[2026-11-28 10:23:48] SKIP L0g_s42（快照已存在，续跑跳过）
+[2026-11-28 10:23:48] SKIP L1_s42（快照已存在，续跑跳过）
+[2026-11-28 10:23:48] SKIP L1g_s42（快照已存在，续跑跳过）
+[2026-11-28 10:23:48] SKIP L2_s42（快照已存在，续跑跳过）
+[2026-11-28 10:23:48] SKIP L2g_s42（快照已存在，续跑跳过）
+[2026-11-28 10:23:53] ensure_servers: 重建 servers (metis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-28 10:24:30] START L125_s42 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L125_s42 rc=0 wall=86s
+2026-11-28 10:25:56,973 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5901457354087442
+2026-11-28 10:26:04,155 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 10:26:04,167 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5909251954555117
+2026-11-28 10:26:04,168 - INFO - Rank 0 | Max acc:0.5909251954555117
+[2026-11-28 10:26:07] END L125_s42 rc=0
+[2026-11-28 10:26:32] START L125g_s42 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L125g_s42 rc=0 wall=87s
+2026-11-28 10:28:00,468 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6394170583650235
+2026-11-28 10:28:07,766 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 10:28:07,779 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6388501783310107
+2026-11-28 10:28:07,780 - INFO - Rank 0 | Max acc:0.6394170583650235
+tc off
+[2026-11-28 10:28:12] END L125g_s42 rc=0
+[2026-11-28 10:28:36] START L225_s42 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L225_s42 rc=0 wall=88s
+2026-11-28 10:30:04,822 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5862956751777405
+2026-11-28 10:30:12,200 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 10:30:12,213 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5838864350331862
+2026-11-28 10:30:12,213 - INFO - Rank 0 | Max acc:0.5862956751777405
+[2026-11-28 10:30:15] END L225_s42 rc=0
+[2026-11-28 10:30:40] START L225g_s42 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L225g_s42 rc=0 wall=87s
+2026-11-28 10:32:08,952 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6070812764248766
+2026-11-28 10:32:16,163 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 10:32:16,176 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6067269764036186
+2026-11-28 10:32:16,177 - INFO - Rank 0 | Max acc:0.6070812764248766
+tc off
+[2026-11-28 10:32:20] END L225g_s42 rc=0
+[2026-11-28 10:32:45] START X1_s42 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+X1_s42 rc=0 wall=116s
+2026-11-28 10:34:39,276 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6229302973758178
+2026-11-28 10:34:49,654 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2298750 / 10443108 = 0.22012125125968246
+2026-11-28 10:34:49,667 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6208044972482698
+2026-11-28 10:34:49,668 - INFO - Rank 0 | Max acc:0.6229302973758178
+[2026-11-28 10:34:53] END X1_s42 rc=0
+[2026-11-28 10:35:17] START X1g_s42 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+X1g_s42 rc=0 wall=122s
+2026-11-28 10:37:17,442 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6222689373361362
+2026-11-28 10:37:28,286 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2298750 / 10443108 = 0.22012125125968246
+2026-11-28 10:37:28,299 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6234026974041619
+2026-11-28 10:37:28,299 - INFO - Rank 0 | Max acc:0.6234026974041619
+tc off
+[2026-11-28 10:37:32] END X1g_s42 rc=0
+[2026-11-28 10:37:57] START X2_s42 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+X2_s42 rc=0 wall=109s
+2026-11-28 10:39:45,123 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6345985780759147
+2026-11-28 10:39:54,619 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 10:39:54,632 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6371731582303894
+2026-11-28 10:39:54,632 - INFO - Rank 0 | Max acc:0.6371731582303894
+[2026-11-28 10:39:58] END X2_s42 rc=0
+[2026-11-28 10:40:22] START X2g_s42 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+X2g_s42 rc=0 wall=110s
+2026-11-28 10:42:11,966 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6353544181212651
+2026-11-28 10:42:21,522 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 10:42:21,535 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6360630181637811
+2026-11-28 10:42:21,536 - INFO - Rank 0 | Max acc:0.6360630181637811
+tc off
+[2026-11-28 10:42:26] END X2g_s42 rc=0
+[2026-11-28 10:42:45] ensure_servers: 重建 servers (wmetis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-28 10:43:09] START L1w_s42 (idx=3 bw=none ep=10 pt=wmetis)
+kill_clients: client 进程已清空
+L1w_s42 rc=0 wall=71s
+2026-11-28 10:44:22,350 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.48413916904835014
+2026-11-28 10:44:26,782 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 3109761 / 6082585 = 0.5112564805917221
+2026-11-28 10:44:28,322 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.48364314901858896
+2026-11-28 10:44:28,322 - INFO - Rank 0 | Max acc:0.48413916904835014
+[2026-11-28 10:44:31] END L1w_s42 rc=0
+[2026-11-28 10:44:51] START L1wg_s42 (idx=3 bw=1g ep=10 pt=wmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L1wg_s42 rc=0 wall=80s
+2026-11-28 10:46:13,891 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5034130902047854
+2026-11-28 10:46:18,247 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 3108297 / 6081632 = 0.5110958703190196
+2026-11-28 10:46:20,730 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5045940902756454
+2026-11-28 10:46:20,730 - INFO - Rank 0 | Max acc:0.5045940902756454
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 192.168.16.2 port 22
+tc off
+[2026-11-28 10:46:25] END L1wg_s42 rc=0
+[2026-11-28 10:46:49] START L125w_s42 (idx=3 bw=none ep=10 pt=wmetis)
+kill_clients: client 进程已清空
+L125w_s42 rc=0 wall=90s
+2026-11-28 10:48:19,455 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6185369771122187
+2026-11-28 10:48:27,085 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 202347 / 284174 = 0.7120531786862978
+2026-11-28 10:48:27,099 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6177811370668682
+2026-11-28 10:48:27,099 - INFO - Rank 0 | Max acc:0.6185369771122187
+[2026-11-28 10:48:30] END L125w_s42 rc=0
+[2026-11-28 10:48:55] START L125wg_s42 (idx=3 bw=1g ep=10 pt=wmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L125wg_s42 rc=0 wall=92s
+2026-11-28 10:50:28,070 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6278196376691783
+2026-11-28 10:50:35,865 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 202347 / 284174 = 0.7120531786862978
+2026-11-28 10:50:35,878 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6266858776011527
+2026-11-28 10:50:35,878 - INFO - Rank 0 | Max acc:0.6278196376691783
+tc off
+[2026-11-28 10:50:40] END L125wg_s42 rc=0
+[2026-11-28 10:50:55] ---- seed 42 块完成 ----
+[2026-11-28 10:50:55] ===== 矩阵全部完成，清场 =====
+kill_all: 4 台端口/进程已确认清空
+tc off
+192.168.16.2: server=0 port=0 tc=0
+192.168.16.3: server=0 port=0 tc=0
+192.168.16.4: server=0 port=0 tc=0
+192.168.16.5: server=0 port=0 tc=0
+[2026-11-28 10:53:57] ===== 矩阵链 v2 启动（seed-major + 断点续跑）：ogbn_arxiv0，seed 43，bw {none,1g}，10ep，--eval-full =====
+[2026-11-28 10:53:57] ---- seed 43 块开始 ----
+[2026-11-28 10:54:03] ensure_servers: 重建 servers (metis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-28 10:54:34] START L0_s43 (idx=0 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L0_s43 rc=0 wall=111s
+2026-11-28 10:55:28,753 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5015707300942438
+2026-11-28 10:55:31,249 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 4376683 / 5878411 = 0.7445350452698867
+2026-11-28 10:55:32,787 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5009566100573966
+2026-11-28 10:56:26,214 - INFO - Rank 0 | Max acc:0.5015707300942438
+[2026-11-28 10:56:37] END L0_s43 rc=0
+[2026-11-28 10:56:56] START L0g_s43 (idx=0 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L0g_s43 rc=0 wall=122s
+2026-11-28 10:58:02,314 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.49564210973852657
+2026-11-28 10:58:04,999 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 4375665 / 5876822 = 0.74456313293137
+2026-11-28 10:58:07,426 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.4944611096676666
+2026-11-28 10:59:00,586 - INFO - Rank 0 | Max acc:0.49564210973852657
+tc off
+[2026-11-28 10:59:11] END L0g_s43 rc=0
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 192.168.16.2 port 22
+[2026-11-28 10:59:31] ensure_servers: 重建 servers (metis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-28 11:00:02] START L1_s43 (idx=3 bw=none ep=10 pt=metis)
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 192.168.16.2 port 22
+ERROR: 192.168.16.2 上 server 未监听 18113 — 先跑 servers 子命令
+[2026-11-28 11:00:02] END L1_s43 rc=1
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 192.168.16.2 port 22
+[2026-11-28 11:00:23] ensure_servers: 重建 servers (metis)
+kill_all: 4 台端口/进程已确认清空
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/asyncio/base_events.py", line 751, in call_soon
+    self._check_closed()
+  File "/root/miniconda3/envs/repgnn/lib/python3.9/asyncio/base_events.py", line 515, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 192.168.16.2 port 22
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 192.168.16.2 port 22
+ERROR: servers 240s 未就绪，打印各机 server 日志尾：
+--- 192.168.16.2
+time="2026-11-28T10:59:43+08:00" level=info msg="[peerrpc.go] start to connect to grpc server 192.168.16.5:18113"
+time="2026-11-28T10:59:43+08:00" level=info msg="[peerrpc.go] Connected to Grpc server 192.168.16.5"
+time="2026-11-28T10:59:43+08:00" level=info msg="[dist_feat_cache_server.go] server run succeeded. √"
+time="2026-11-28T10:59:43+08:00" level=info msg="服务端启动完成. √"
+File server_done.txt created successfully.
+--- 192.168.16.3
+time="2026-11-28T11:00:35+08:00" level=info msg="[services.go] services模块启动成功"
+time="2026-11-28T11:00:35+08:00" level=info msg="[peerrpc.go] curaddr:192.168.16.3"
+time="2026-11-28T11:00:35+08:00" level=info msg="[peerrpc.go] start to connect to grpc server 192.168.16.2:18113"
+time="2026-11-28T11:00:35+08:00" level=info msg="[rpc.go] GRPC服务启动成功"
+time="2026-11-28T11:00:35+08:00" level=info msg="[distcache_rpc.go] grpc通信代理服务注册"
+--- 192.168.16.4
+time="2026-11-28T11:00:35+08:00" level=info msg="[services.go] services模块启动成功"
+time="2026-11-28T11:00:35+08:00" level=info msg="[peerrpc.go] curaddr:192.168.16.4"
+time="2026-11-28T11:00:35+08:00" level=info msg="[peerrpc.go] start to connect to grpc server 192.168.16.2:18113"
+time="2026-11-28T11:00:35+08:00" level=info msg="[rpc.go] GRPC服务启动成功"
+time="2026-11-28T11:00:35+08:00" level=info msg="[distcache_rpc.go] grpc通信代理服务注册"
+--- 192.168.16.5
+time="2026-11-28T11:00:35+08:00" level=info msg="[services.go] services模块启动成功"
+time="2026-11-28T11:00:35+08:00" level=info msg="[peerrpc.go] curaddr:192.168.16.5"
+time="2026-11-28T11:00:35+08:00" level=info msg="[peerrpc.go] start to connect to grpc server 192.168.16.2:18113"
+time="2026-11-28T11:00:35+08:00" level=info msg="[rpc.go] GRPC服务启动成功"
+time="2026-11-28T11:00:35+08:00" level=info msg="[distcache_rpc.go] grpc通信代理服务注册"
+[2026-11-28 11:06:03] FATAL: servers metis 起不来
+[2026-11-28 11:14:18] ===== 矩阵链 v2 启动（seed-major + 断点续跑）：ogbn_arxiv0，seed 43，bw {none,1g}，10ep，--eval-full =====
+[2026-11-28 11:14:18] ---- seed 43 块开始 ----
+[2026-11-28 11:14:18] SKIP L0_s43（快照已存在，续跑跳过）
+[2026-11-28 11:14:18] SKIP L0g_s43（快照已存在，续跑跳过）
+[2026-11-28 11:14:22] ensure_servers: 重建 servers (metis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-28 11:14:49] START L1_s43 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L1_s43 rc=0 wall=68s
+2026-11-28 11:15:58,436 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5098377305902638
+2026-11-28 11:16:02,741 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2883575 / 6195861 = 0.46540343626172376
+2026-11-28 11:16:04,281 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5106880506412831
+2026-11-28 11:16:04,281 - INFO - Rank 0 | Max acc:0.5106880506412831
+[2026-11-28 11:16:05] END L1_s43 rc=0
+[2026-11-28 11:16:24] START L1g_s43 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L1g_s43 rc=0 wall=78s
+2026-11-28 11:17:43,129 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.48617048917022937
+2026-11-28 11:17:47,418 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2882914 / 6196397 = 0.46525650309365263
+2026-11-28 11:17:49,870 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.4847769090866145
+2026-11-28 11:17:49,871 - INFO - Rank 0 | Max acc:0.48617048917022937
+tc off
+[2026-11-28 11:17:51] END L1g_s43 rc=0
+[2026-11-28 11:18:10] START L2_s43 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L2_s43 rc=0 wall=70s
+2026-11-28 11:19:20,885 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4725181283510877
+2026-11-28 11:19:25,402 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2882864 / 6194465 = 0.46539354084654605
+2026-11-28 11:19:26,937 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.4732503483950209
+2026-11-28 11:19:26,937 - INFO - Rank 0 | Max acc:0.4732503483950209
+[2026-11-28 11:19:28] END L2_s43 rc=0
+[2026-11-28 11:19:47] START L2g_s43 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L2g_s43 rc=0 wall=79s
+2026-11-28 11:21:06,672 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4998700899922054
+2026-11-28 11:21:11,247 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2884068 / 6194118 = 0.4656139905633054
+2026-11-28 11:21:13,701 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5020431301225878
+2026-11-28 11:21:13,702 - INFO - Rank 0 | Max acc:0.5020431301225878
+tc off
+[2026-11-28 11:21:15] END L2g_s43 rc=0
+[2026-11-28 11:21:38] START L125_s43 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L125_s43 rc=0 wall=84s
+2026-11-28 11:23:01,838 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6219618773177127
+2026-11-28 11:23:08,941 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 11:23:08,954 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6215839572950375
+2026-11-28 11:23:08,954 - INFO - Rank 0 | Max acc:0.6219618773177127
+[2026-11-28 11:23:10] END L125_s43 rc=0
+[2026-11-28 11:23:33] START L125g_s43 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L125g_s43 rc=0 wall=85s
+2026-11-28 11:24:57,472 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6351890781113447
+2026-11-28 11:25:04,771 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 11:25:04,784 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6373857382431443
+2026-11-28 11:25:04,785 - INFO - Rank 0 | Max acc:0.6373857382431443
+tc off
+[2026-11-28 11:25:06] END L125g_s43 rc=0
+[2026-11-28 11:25:29] START L225_s43 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+L225_s43 rc=0 wall=85s
+2026-11-28 11:26:53,752 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6150884569053074
+2026-11-28 11:27:01,044 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 11:27:01,057 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.613978316838699
+2026-11-28 11:27:01,057 - INFO - Rank 0 | Max acc:0.6150884569053074
+[2026-11-28 11:27:02] END L225_s43 rc=0
+[2026-11-28 11:27:25] START L225g_s43 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L225g_s43 rc=0 wall=85s
+2026-11-28 11:28:50,062 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6389446583366795
+2026-11-28 11:28:57,374 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 11:28:57,387 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6429128185747691
+2026-11-28 11:28:57,387 - INFO - Rank 0 | Max acc:0.6429128185747691
+tc off
+[2026-11-28 11:28:58] END L225g_s43 rc=0
+[2026-11-28 11:29:21] START X1_s43 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+X1_s43 rc=0 wall=113s
+2026-11-28 11:31:12,271 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6289533977372038
+2026-11-28 11:31:22,582 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2298750 / 10443108 = 0.22012125125968246
+2026-11-28 11:31:22,595 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6287644377258662
+2026-11-28 11:31:22,596 - INFO - Rank 0 | Max acc:0.6289533977372038
+[2026-11-28 11:31:23] END X1_s43 rc=0
+[2026-11-28 11:31:47] START X1g_s43 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+X1g_s43 rc=0 wall=119s
+2026-11-28 11:33:42,491 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6177102770626166
+2026-11-28 11:33:53,352 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2298750 / 10443108 = 0.22012125125968246
+2026-11-28 11:33:53,365 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6184424971065499
+2026-11-28 11:33:53,365 - INFO - Rank 0 | Max acc:0.6184424971065499
+tc off
+[2026-11-28 11:33:54] END X1g_s43 rc=0
+[2026-11-28 11:34:17] START X2_s43 (idx=3 bw=none ep=10 pt=metis)
+kill_clients: client 进程已清空
+X2_s43 rc=0 wall=107s
+2026-11-28 11:36:02,830 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6381179582870775
+2026-11-28 11:36:12,449 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 11:36:12,462 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6435505586130336
+2026-11-28 11:36:12,463 - INFO - Rank 0 | Max acc:0.6435505586130336
+[2026-11-28 11:36:13] END X2_s43 rc=0
+[2026-11-28 11:36:36] START X2g_s43 (idx=3 bw=1g ep=10 pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+X2g_s43 rc=0 wall=108s
+2026-11-28 11:38:22,370 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.624253017455181
+2026-11-28 11:38:32,011 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 193363 / 275449 = 0.7019920203013988
+2026-11-28 11:38:32,024 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6271818976309138
+2026-11-28 11:38:32,024 - INFO - Rank 0 | Max acc:0.6271818976309138
+tc off
+[2026-11-28 11:38:33] END X2g_s43 rc=0
+[2026-11-28 11:38:52] ensure_servers: 重建 servers (wmetis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "wmetis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-28 11:39:12] START L1w_s43 (idx=3 bw=none ep=10 pt=wmetis)
+kill_clients: client 进程已清空
+L1w_s43 rc=0 wall=69s
+2026-11-28 11:40:21,869 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.48343056900583414
+2026-11-28 11:40:26,308 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 3110503 / 6082103 = 0.5114189943840148
+2026-11-28 11:40:27,897 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.48909936934596215
+2026-11-28 11:40:27,897 - INFO - Rank 0 | Max acc:0.48909936934596215
+[2026-11-28 11:40:29] END L1w_s43 rc=0
+[2026-11-28 11:40:48] START L1wg_s43 (idx=3 bw=1g ep=10 pt=wmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L1wg_s43 rc=0 wall=79s
+2026-11-28 11:42:07,190 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4974372298462338
+2026-11-28 11:42:11,569 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 3110858 / 6081615 = 0.5115184042396633
+2026-11-28 11:42:14,190 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5007440300446419
+2026-11-28 11:42:14,190 - INFO - Rank 0 | Max acc:0.5007440300446419
+tc off
+[2026-11-28 11:42:15] END L1wg_s43 rc=0
+[2026-11-28 11:42:38] START L125w_s43 (idx=3 bw=none ep=10 pt=wmetis)
+kill_clients: client 进程已清空
+L125w_s43 rc=0 wall=90s
+2026-11-28 11:44:06,973 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.648203698892222
+2026-11-28 11:44:14,818 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 202347 / 284174 = 0.7120531786862978
+2026-11-28 11:44:14,831 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6516049790962988
+2026-11-28 11:44:14,831 - INFO - Rank 0 | Max acc:0.6516049790962988
+[2026-11-28 11:44:16] END L125w_s43 rc=0
+[2026-11-28 11:44:39] START L125wg_s43 (idx=3 bw=1g ep=10 pt=wmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L125wg_s43 rc=0 wall=88s
+2026-11-28 11:46:06,785 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5720055743203345
+2026-11-28 11:46:14,508 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 202347 / 284174 = 0.7120531786862978
+2026-11-28 11:46:14,521 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.569478234168694
+2026-11-28 11:46:14,522 - INFO - Rank 0 | Max acc:0.5720055743203345
+tc off
+[2026-11-28 11:46:15] END L125wg_s43 rc=0
+[2026-11-28 11:46:30] ---- seed 43 块完成 ----
+[2026-11-28 11:46:30] ===== 矩阵全部完成，清场 =====
+kill_all: 4 台端口/进程已确认清空
+tc off
+192.168.16.2: server=0 port=0 tc=0
+192.168.16.3: server=0 port=0 tc=0
+192.168.16.4: server=0 port=0 tc=0
+192.168.16.5: server=0 port=0 tc=0

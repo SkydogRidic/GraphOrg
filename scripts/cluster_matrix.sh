@@ -16,20 +16,44 @@ PY=/root/miniconda3/envs/repgnn/bin/python
 cd "$REPO" || exit 1
 mapfile -t IPS < <($PY -c "import yaml;print('\n'.join(yaml.safe_load(open('deploy/test_config.yaml'))['cluster_servers']))")
 
-sshx() { ssh -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new "root@$1" "${@:2}"; }
+sshx() {  # 255=ssh 层失败（kex 风暴等）→ 退避重试 3 次；远端命令自身的非零退出码原样返回
+  local n=0 rc
+  while :; do
+    ssh -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new "root@$1" "${@:2}"; rc=$?
+    [ "$rc" -ne 255 ] && return $rc
+    n=$((n+1)); [ "$n" -ge 3 ] && return 255
+    sleep 2
+  done
+}
 
 kill_all() {
+  # server 实际 cmdline 是 "./server -nodeip ..."（进程名 server），旧模式 "dist/[s]erver" 匹配不到
+  # （11-27 P5 级联故障根源之一：旧 server 幸存 → bind 冲突）。改用 pkill -x server + 显式模式。
   for attempt in 1 2 3; do
     local alive=0
     for ip in "${IPS[@]}"; do
-      sshx "$ip" 'pkill -9 -f "dist/[s]erver"; pkill -9 -f "spawn_[m]ain"; pkill -9 -f "trainers/[d]ist_"; pkill -9 -f "src/trainers/[d]ist_"' \
+      sshx "$ip" 'pkill -9 -x server; pkill -9 -f "[.]/server -nodeip"; pkill -9 -f "spawn_[m]ain"; pkill -9 -f "trainers/[d]ist_"; pkill -9 -f "src/trainers/[d]ist_"; true' \
         || { echo "WARN: ssh to $ip failed (attempt $attempt) — 不吞错，请手工检查"; alive=1; }
-      if sshx "$ip" 'ss -lnt | grep -q 18113 || pgrep -f "dist/[s]erver" >/dev/null'; then alive=1; fi
+      if sshx "$ip" 'ss -lnt | grep -q 18113 || pgrep -x server >/dev/null'; then alive=1; fi
     done
     [ "$alive" -eq 0 ] && { echo "kill_all: 4 台端口/进程已确认清空"; return 0; }
     sleep 2
   done
   echo "ERROR: 3 轮后仍有残留，手工处理"; return 1
+}
+
+kill_clients() {  # 只清 client/trainer 残留，不动 server（run 期间 server 必须存活）
+  for attempt in 1 2; do
+    local alive=0
+    for ip in "${IPS[@]}"; do
+      sshx "$ip" 'pkill -9 -f "spawn_[m]ain"; pkill -9 -f "trainers/[d]ist_"; pkill -9 -f "src/trainers/[d]ist_"; true' \
+        || { echo "WARN: ssh to $ip failed (attempt $attempt)"; alive=1; }
+      if sshx "$ip" 'pgrep -f "spawn_[m]ain" >/dev/null || pgrep -f "trainers/[d]ist_" >/dev/null'; then alive=1; fi
+    done
+    [ "$alive" -eq 0 ] && { echo "kill_clients: client 进程已清空"; return 0; }
+    sleep 2
+  done
+  echo "ERROR: 2 轮后 client 仍有残留，手工处理"; return 1
 }
 
 wait_ports() {
@@ -78,10 +102,21 @@ servers)
   wait_ports;;
 run)
   name=$2; ds=$3; idx=$4; extra=$5; ep=${6:-10}; bw=${7:-none}
-  [ "$bw" = "1g" ] && bash "$0" tc on
-  kill_all || exit 1
-  # server 需已在正确 dataset/ptype 上起好（先跑 servers 子命令）；这里只清 client 残留
+  # server 需已在正确 dataset/ptype 上起好（先跑 servers 子命令）；这里只清 client 残留。
+  # 旧版误用 kill_all：既杀不掉 ./server（模式不匹配），又会因 18113 在听而三轮报错退出。
+  for ip in "${IPS[@]}"; do
+    sshx "$ip" 'ss -lnt | grep -q 18113' || { echo "ERROR: $ip 上 server 未监听 18113 — 先跑 servers 子命令"; exit 1; }
+    sleep 1
+  done
+  if [ "$bw" = "1g" ]; then bash "$0" tc on; fi
+  kill_clients || exit 1
   rm -rf artifacts/logs_rank*
+  # 收集源也要清：clients_start 结束时把各节点 artifacts/logs/*.log 全量 scp 回 logs_rank*，
+  # 不清则陈旧 trainer 日志混入快照（11-28 E7v 首次踩到：昨日 A2_p 的 dist_exp 日志污染 tail 输出）
+  for ip in "${IPS[@]}"; do
+    sshx "$ip" 'rm -f '"$REPO"'/artifacts/logs/dist_*.log '"$REPO"'/artifacts/logs/client_rank*.out; true'
+    sleep 1
+  done
   set_yaml dataset "\"$ds\""; set_yaml run_client_idx "$idx"; set_yaml n_epochs "$ep"
   if [ -n "$extra" ]; then set_yaml extra_args "\"$extra\""; else set_yaml extra_args "\"\""; fi
   t0=$(date +%s)
@@ -101,12 +136,12 @@ run)
   mkdir -p "$snap"
   cp -r artifacts/logs_rank* "$snap/" 2>/dev/null
   cp "artifacts/orch_$name.log" deploy/test_config.yaml "$snap/"
-  grep -hE "miss rate|Max acc|Test Accuracy" "$snap"/logs_rank0/*.log 2>/dev/null | tail -4
-  [ "$bw" = "1g" ] && bash "$0" tc off
+  grep -hE "miss rate|Max acc|Test Accuracy" "$snap"/logs_rank0/dist_*.log 2>/dev/null | tail -4
+  if [ "$bw" = "1g" ]; then bash "$0" tc off; fi
   ;;
 status)
   for ip in "${IPS[@]}"; do
-    nsrv=$(sshx "$ip" 'pgrep -cf "dist/[s]erver" || true')
+    nsrv=$(sshx "$ip" 'pgrep -cx server || true')
     nport=$(sshx "$ip" 'ss -lnt | grep -c 18113 || true')
     ntc=$(sshx "$ip" 'tc qdisc show dev eth0 | grep -c tbf || true')
     echo "$ip: server=$nsrv port=$nport tc=$ntc"
