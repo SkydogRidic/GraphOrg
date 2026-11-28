@@ -16,7 +16,10 @@ if [ "${CHAIN_DETACHED:-0}" != "1" ]; then
   exit 0
 fi
 DS=ogbn_arxiv0
-IPS="192.168.16.2 192.168.16.3 192.168.16.4 192.168.16.5"
+PY=/root/miniconda3/envs/repgnn/bin/python
+# IP 从 test_config.yaml 读（11-29 换代际教训：硬编码 .3/.4/.5 在新代际全是死地址）
+mapfile -t IPA < <($PY -c "import yaml;print('\n'.join(yaml.safe_load(open('deploy/test_config.yaml'))['cluster_servers']))")
+IPS="${IPA[*]}"
 CUR_PT=metis          # 启动时 metis server 已在跑（若无则 ensure_servers 重建）
 K="--eval-full"
 RUNDIR=artifacts/cluster_run_$(date +%F)

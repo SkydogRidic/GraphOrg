@@ -123,7 +123,8 @@ run)
   (cd deploy && $PY clients_start.py --model_name gcn --sampling 2-2 --batch_size 512 --hidden_size 16) > "artifacts/orch_$name.log" 2>&1
   rc=$?; t1=$(date +%s); wall=$((t1-t0))
   bad=0
-  { [ $wall -lt 40 ] || grep -qE "Traceback|kex_exchange" "artifacts/orch_$name.log"; } && bad=1
+  # 墙钟下限随 epoch 数自适应（3ep 正常约 25-40s，旧固定 40s 阈值会误判校验组）
+  { [ $wall -lt $((ep * 12)) ] || grep -qE "Traceback|kex_exchange" "artifacts/orch_$name.log"; } && bad=1
   if [ $bad -eq 1 ]; then
     echo "WARN: $name 墙钟 ${wall}s 或含 Traceback/kex → 30s 后自动重试一次"
     sleep 30; rm -rf artifacts/logs_rank*

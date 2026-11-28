@@ -1,0 +1,57 @@
+[2026-11-29 02:11:22] ===== proteins 矩阵链启动：ogbn_proteins0，seed 42，bw {none,1g}，10ep，--eval-full =====
+[2026-11-29 02:11:22] ---- proteins seed 42 块开始 ----
+[2026-11-29 02:11:26] ensure_servers: 重建 servers (ogbn_proteins0 metis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_proteins0 -cachegroup "192.168.16.2,192.168.16.6,192.168.16.7,192.168.16.8" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.6 -dataset ./repgnn_data/ogbn_proteins0 -cachegroup "192.168.16.2,192.168.16.6,192.168.16.7,192.168.16.8" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.6 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.7 -dataset ./repgnn_data/ogbn_proteins0 -cachegroup "192.168.16.2,192.168.16.6,192.168.16.7,192.168.16.8" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.7 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.8 -dataset ./repgnn_data/ogbn_proteins0 -cachegroup "192.168.16.2,192.168.16.6,192.168.16.7,192.168.16.8" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.8 machine.
+servers ready (11s)
+[2026-11-29 02:11:53] START L1_p_s42 (idx=3 bw=none ep=10 pt=metis timeout=5400s)
+kill_clients: client 进程已清空
+L1_p_s42 rc=0 wall=128s
+2026-11-29 02:14:04,787 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.09115160362520963
+2026-11-29 02:14:08,027 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 3056950 / 10908329 = 0.2802399890945717
+2026-11-29 02:14:08,807 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.11558955621526985
+2026-11-29 02:14:08,807 - INFO - Rank 0 | Max acc:0.11558955621526985
+[2026-11-29 02:14:10] END L1_p_s42 rc=0
+[2026-11-29 02:14:29] START L1g_p_s42 (idx=3 bw=1g ep=10 pt=metis timeout=5400s)
+tc 1gbit on
+kill_clients: client 进程已清空
+L1g_p_s42 rc=0 wall=129s
+2026-11-29 02:16:40,978 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.08197826934278118
+2026-11-29 02:16:44,206 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 3054707 / 10906413 = 0.2800835618456774
+2026-11-29 02:16:45,022 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.10746032623251187
+2026-11-29 02:16:45,022 - INFO - Rank 0 | Max acc:0.10746032623251187
+tc off
+[2026-11-29 02:16:46] END L1g_p_s42 rc=0
+[2026-11-29 02:17:05] START L2_p_s42 (idx=3 bw=none ep=10 pt=metis timeout=5400s)
+kill_clients: client 进程已清空
+L2_p_s42 rc=0 wall=129s
+2026-11-29 02:19:16,979 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.09015529401536639
+2026-11-29 02:19:20,293 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 3056500 / 10908753 = 0.28018784548518055
+2026-11-29 02:19:21,091 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.10633234513831528
+2026-11-29 02:19:21,091 - INFO - Rank 0 | Max acc:0.10633234513831528
+[2026-11-29 02:19:22] END L2_p_s42 rc=0
+[2026-11-29 02:19:41] START L2g_p_s42 (idx=3 bw=1g ep=10 pt=metis timeout=5400s)
+tc 1gbit on
+kill_clients: client 进程已清空
+L2g_p_s42 rc=0 wall=130s
+2026-11-29 02:21:54,338 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.08506967948745944
+2026-11-29 02:21:57,668 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 3056207 / 10905391 = 0.2802473565597052
+2026-11-29 02:21:58,459 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.10318845041993809
+2026-11-29 02:21:58,459 - INFO - Rank 0 | Max acc:0.10318845041993809
+tc off
+[2026-11-29 02:21:59] END L2g_p_s42 rc=0
+[2026-11-29 02:22:22] START L125_p_s42 (idx=3 bw=none ep=10 pt=metis timeout=10800s)
+kill_clients: client 进程已清空
+L125_p_s42 rc=0 wall=1271s
+2026-11-29 02:41:47,554 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.11197196487831858
+2026-11-29 02:43:41,330 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 127207 / 193360 = 0.657876499793132
+2026-11-29 02:43:41,393 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.12285621993038932
+2026-11-29 02:43:41,393 - INFO - Rank 0 | Max acc:0.12285621993038932
+[2026-11-29 02:43:42] END L125_p_s42 rc=0
+[2026-11-29 02:44:05] START L125g_p_s42 (idx=3 bw=1g ep=10 pt=metis timeout=10800s)
+tc 1gbit on
+kill_clients: client 进程已清空

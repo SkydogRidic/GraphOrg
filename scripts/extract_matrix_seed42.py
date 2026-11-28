@@ -7,24 +7,42 @@
 import re, os, glob, json, datetime, sys
 
 SEED = sys.argv[1] if len(sys.argv) > 1 else '42'
-RUNDIR = 'artifacts/cluster_run_2026-11-28'
-CHAINLOG = 'artifacts/matrix_chain_20261128.log'
-DIM = 128
-FB = DIM * 4  # 512 bytes/feature
+RUNDIR = sys.argv[2] if len(sys.argv) > 2 else 'artifacts/cluster_run_2026-11-28'
+FAMILY = sys.argv[3] if len(sys.argv) > 3 else 'arxiv'   # arxiv | proteins
+CHAINLOG = ('artifacts/matrix_chain_proteins_20261129.log' if FAMILY == 'proteins'
+            else 'artifacts/matrix_chain_20261128.log')
+DIM = 8 if FAMILY == 'proteins' else 128
+FB = DIM * 4  # bytes/feature（arxiv 512B，proteins 32B）
 
-BASE = [
-    ('L0',    'L0 朴素DDP',      'metis'),
-    ('L1',    'L1 khop基线',     'metis'),
-    ('L2',    'L2 khop+jp',      'metis'),
-    ('L125',  'L1+②⑤ louvain',  'metis'),
-    ('L225',  'L2+②⑤ +jp',      'metis'),
-    ('X1',    'X1 关缓存',       'metis'),
-    ('X2',    'X2 关trim',       'metis'),
-    ('L1w',   'L1w khop',        'wmetis'),
-    ('L125w', 'L1+②⑤-w louvain','wmetis'),
-]
-ROWS = [(f"{b}{'g' if bw == '1g' else ''}_s{SEED}", lab, pt, bw)
-        for b, lab, pt in BASE for bw in ('none', '1g')]
+if FAMILY == 'proteins':
+    # proteins 无 L0_p（dist_ddp 无多标签分支）；"Test Accuracy" 实为 micro-F1（dist_exp.py:539）
+    BASE = [
+        ('L1_p',    'L1 khop基线',     'metis'),
+        ('L2_p',    'L2 khop+jp',      'metis'),
+        ('L125_p',  'L1+②⑤ louvain',  'metis'),
+        ('L225_p',  'L2+②⑤ +jp',      'metis'),
+        ('X1_p',    'X1 关缓存',       'metis'),
+        ('X2_p',    'X2 关trim',       'metis'),
+        ('L1w_p',   'L1w khop+①',     'wmetis'),
+        ('L125w_p', 'L1+②⑤-w louvain','wmetis'),
+    ]
+    def _nm(b, bw):
+        return (b.replace('_p', 'g_p') if bw == '1g' else b) + f'_s{SEED}'
+else:
+    BASE = [
+        ('L0',    'L0 朴素DDP',      'metis'),
+        ('L1',    'L1 khop基线',     'metis'),
+        ('L2',    'L2 khop+jp',      'metis'),
+        ('L125',  'L1+②⑤ louvain',  'metis'),
+        ('L225',  'L2+②⑤ +jp',      'metis'),
+        ('X1',    'X1 关缓存',       'metis'),
+        ('X2',    'X2 关trim',       'metis'),
+        ('L1w',   'L1w khop',        'wmetis'),
+        ('L125w', 'L1+②⑤-w louvain','wmetis'),
+    ]
+    def _nm(b, bw):
+        return f"{b}{'g' if bw == '1g' else ''}_s{SEED}"
+ROWS = [(_nm(b, bw), lab, pt, bw) for b, lab, pt in BASE for bw in ('none', '1g')]
 
 miss_re = re.compile(r'miss rate .* for epoch (\d+) on rank 0: (\d+) / (\d+) = ([\d.]+)')
 acc_re = re.compile(r'Epoch: (\d+), Test Accuracy ([\d.]+)')
@@ -147,7 +165,9 @@ for name, label, pt, bw in ROWS:
     }
 
 os.makedirs('artifacts/analysis', exist_ok=True)
-with open(f'artifacts/analysis/seed{SEED}_metrics.json', 'w') as f:
+_jname = (f'proteins_seed{SEED}_metrics.json' if FAMILY == 'proteins'
+          else f'seed{SEED}_metrics.json')
+with open(f'artifacts/analysis/{_jname}', 'w') as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 
 # ---- markdown 汇总表 ----
