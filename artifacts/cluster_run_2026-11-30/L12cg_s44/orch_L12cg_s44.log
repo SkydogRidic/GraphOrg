@@ -1,0 +1,50 @@
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 1 --grpc-port 192.168.16.3:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 0 --eval-full --gputil --util-interval 0.25 --seed 44 --util-interval 0.1 ' on remote 192.168.16.3 machine.
+-> feats chunk size: 4194304
+
+I1130 10:49:31.305761  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:31.528194  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:35.009872  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:35.320037  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:41.489278  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:46.811224  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:49.678922  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:51.328877  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:50:10.967620  295792 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+
+real	2m22.772s
+user	2m17.530s
+sys	0m16.064s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 2 --grpc-port 192.168.16.4:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 0 --eval-full --gputil --util-interval 0.25 --seed 44 --util-interval 0.1 ' on remote 192.168.16.4 machine.
+-> feats chunk size: 4194304
+
+
+real	2m22.792s
+user	1m26.897s
+sys	0m16.177s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 3 --grpc-port 192.168.16.5:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 0 --eval-full --gputil --util-interval 0.25 --seed 44 --util-interval 0.1 ' on remote 192.168.16.5 machine.
+-> feats chunk size: 4194304
+
+I1130 10:49:47.604736  317197 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:55.781229  317197 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:50:08.567043  317197 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+
+real	2m22.799s
+user	1m37.398s
+sys	0m17.086s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 0 --grpc-port 192.168.16.2:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 0 --eval-full --gputil --util-interval 0.25 --seed 44 --util-interval 0.1 ' on remote 192.168.16.2 machine.
+-> feats chunk size: 4194304
+
+I1130 10:49:36.127228  316543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:36.615841  316543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:40.519135  316543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:41.549000  316543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:49:46.262396  316543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:50:00.025155  316543 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+
+real	2m23.030s
+user	2m0.237s
+sys	0m20.584s
+

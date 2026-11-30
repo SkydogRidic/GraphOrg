@@ -1,0 +1,36 @@
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 1 --grpc-port 192.168.16.3:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 2048 --eval-full --gputil --util-interval 0.25 --seed 43 --util-interval 0.1 ' on remote 192.168.16.3 machine.
+-> feats chunk size: 4194304
+
+
+real	1m32.205s
+user	2m38.998s
+sys	0m8.914s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 3 --grpc-port 192.168.16.5:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 2048 --eval-full --gputil --util-interval 0.25 --seed 43 --util-interval 0.1 ' on remote 192.168.16.5 machine.
+-> feats chunk size: 4194304
+
+I1130 10:30:18.464601  287664 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 10:30:24.721263  287664 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+E1130 10:30:24.733591  289900 completion_queue.cc:800] Kick failed: UNKNOWN:eventfd_write: Bad file descriptor (9)
+
+real	1m32.225s
+user	2m3.492s
+sys	0m7.577s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 2 --grpc-port 192.168.16.4:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 2048 --eval-full --gputil --util-interval 0.25 --seed 43 --util-interval 0.1 ' on remote 192.168.16.4 machine.
+-> feats chunk size: 4194304
+
+I1130 10:30:24.783742  285526 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+
+real	1m32.236s
+user	1m57.346s
+sys	0m7.628s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 0 --grpc-port 192.168.16.2:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 2048 --eval-full --gputil --util-interval 0.25 --seed 43 --util-interval 0.1 ' on remote 192.168.16.2 machine.
+-> feats chunk size: 4194304
+
+
+real	1m32.484s
+user	2m28.081s
+sys	0m9.361s
+

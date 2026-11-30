@@ -2,7 +2,7 @@ rpcport: 18113
 debug: false
 dataset: ./repgnn_data/ogbn_arxiv0
 cache_type: "static"
-cache_group: "192.168.16.2,192.168.16.6,192.168.16.7,192.168.16.8"
+cache_group: "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5"
 statistic: true
 multi_feat_file: false
 partition_type: "metis"

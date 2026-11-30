@@ -1,0 +1,117 @@
+cluster_servers:
+  - "192.168.16.2"   # node0 = partition 0
+  - "192.168.16.3"   # node1 = partition 1
+  - "192.168.16.4"   # node2 = partition 2
+  - "192.168.16.5"   # node3 = partition 3
+ssh_pswd: ""             # 阶段 4 已配密钥 → 留空；若坚持密码登录则填登录密码
+client_files:
+  - "src/trainers/dist_ddp.py"     # 0 DDP 基线
+  - "src/trainers/dist_jpgnn.py"   # 1 JP-GNN 模型迁移
+  - "src/trainers/dist_p3.py"      # 2 P3 缓存
+  - "src/trainers/dist_exp.py"     # 3 创新点统一入口（配合 extra_args 开关）
+run_client_idx: 3
+model_name: "gcn"
+batch_size: 512
+sampling: "2-2"
+n_epochs: 10
+learning_rate: 0.01
+cluster_build_port: "23451"
+grpc_port: "18113"
+dataset: "ogbn_arxiv0"
+hidden_size: 16
+log: True
+eval: True
+gputil: False
+utilinterval: 0.05
+lb: False
+server_files:
+  - "static_cache.yaml"
+run_server_idx: 0
+cache_type: "static"
+multi_feat_file: false
+partition_type: "cmetis"
+ssh_port: "22"
+dataset: "ogbn_arxiv0"
+partition_type: "cmetis"
+dataset: "ogbn_arxiv0"
+n_epochs: 10
+extra_args: "--micrograph khop -pt cmetis --jp off --eval-full --gputil --util-interval 0.25 --seed 44"
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+extra_args: "--micrograph khop -pt cmetis --jp off --eval-full --gputil --util-interval 0.25 --seed 44"
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+partition_type: "cmetis"
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+dataset: "ogbn_arxiv0"
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+partition_type: "cmetis"
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+partition_type: "cmetis"
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10
+dataset: "ogbn_arxiv0"
+run_client_idx: 3
+n_epochs: 10

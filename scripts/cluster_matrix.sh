@@ -123,10 +123,18 @@ run)
   (cd deploy && $PY clients_start.py --model_name gcn --sampling 2-2 --batch_size 512 --hidden_size 16) > "artifacts/orch_$name.log" 2>&1
   rc=$?; t1=$(date +%s); wall=$((t1-t0))
   bad=0
-  # 墙钟下限随 epoch 数自适应（3ep 正常约 25-40s，旧固定 40s 阈值会误判校验组）
-  { [ $wall -lt $((ep * 12)) ] || grep -qE "Traceback|kex_exchange" "artifacts/orch_$name.log"; } && bad=1
+  # 墙钟下限随 epoch 数自适应。11-30 再修：ep*12 对 khop/louvain 快行（10ep 实测 70-105s）仍误判
+  # → 每行假重试一次；且假重试的 attempt2 在脏环境跑，louvain+cmetis 行实测 acc 严重劣化
+  # （L12c_s42: attempt1 0.619 vs attempt2 0.434，配置逐字同）。改 ep*3（10ep→30s：健康 70+ 过、
+  # 秒死 5s 拦），并在重试前 kill_clients+清远端日志，保证 attempt2 环境干净。
+  { [ $wall -lt $((ep * 3)) ] || grep -qE "Traceback|kex_exchange" "artifacts/orch_$name.log"; } && bad=1
   if [ $bad -eq 1 ]; then
-    echo "WARN: $name 墙钟 ${wall}s 或含 Traceback/kex → 30s 后自动重试一次"
+    echo "WARN: $name 墙钟 ${wall}s 或含 Traceback/kex → 清场后 30s 自动重试一次"
+    kill_clients || true
+    for ip in "${IPS[@]}"; do
+      sshx "$ip" 'rm -f '"$REPO"'/artifacts/logs/dist_*.log '"$REPO"'/artifacts/logs/client_rank*.out; true'
+      sleep 1
+    done
     sleep 30; rm -rf artifacts/logs_rank*
     t0=$(date +%s)
     (cd deploy && $PY clients_start.py --model_name gcn --sampling 2-2 --batch_size 512 --hidden_size 16) > "artifacts/orch_$name.log" 2>&1

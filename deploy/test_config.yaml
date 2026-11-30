@@ -1,8 +1,8 @@
 cluster_servers:
   - "192.168.16.2"   # node0 = partition 0
-  - "192.168.16.6"   # node1 = partition 1
-  - "192.168.16.7"   # node2 = partition 2
-  - "192.168.16.8"   # node3 = partition 3
+  - "192.168.16.3"   # node1 = partition 1
+  - "192.168.16.4"   # node2 = partition 2
+  - "192.168.16.5"   # node3 = partition 3
 ssh_pswd: ""             # 阶段 4 已配密钥 → 留空；若坚持密码登录则填登录密码
 client_files:
   - "src/trainers/dist_ddp.py"     # 0 DDP 基线

@@ -1,0 +1,32 @@
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 3 --grpc-port 192.168.16.5:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 0 --eval-full --seed 44 --util-interval 0.1 ' on remote 192.168.16.5 machine.
+-> feats chunk size: 4194304
+
+
+real	1m48.790s
+user	1m35.944s
+sys	0m4.753s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 2 --grpc-port 192.168.16.4:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 0 --eval-full --seed 44 --util-interval 0.1 ' on remote 192.168.16.4 machine.
+-> feats chunk size: 4194304
+
+
+real	1m48.792s
+user	1m24.690s
+sys	0m4.035s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 1 --grpc-port 192.168.16.3:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 0 --eval-full --seed 44 --util-interval 0.1 ' on remote 192.168.16.3 machine.
+-> feats chunk size: 4194304
+
+
+real	1m48.797s
+user	2m16.653s
+sys	0m7.075s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 0 --grpc-port 192.168.16.2:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph louvain -pt cmetis --mg-border off --jp off --nmax-mult 0.5 --mg-cache-mb 0 --eval-full --seed 44 --util-interval 0.1 ' on remote 192.168.16.2 machine.
+-> feats chunk size: 4194304
+
+
+real	1m49.044s
+user	1m58.035s
+sys	0m6.095s
+

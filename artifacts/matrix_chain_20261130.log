@@ -1,0 +1,363 @@
+[2026-11-30 09:03:54] ===== 11-30 批次启动：§4.1 空格 4 行 + 长程 2 条 = 26 run（+2 冒烟） =====
+[2026-11-30 09:04:00] ensure_servers: 重建 servers (metis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-30 09:04:27] START SMOKE_K (ep=3 bw=none pt=metis)
+kill_clients: client 进程已清空
+WARN: SMOKE_K 墙钟 29s 或含 Traceback/kex → 30s 后自动重试一次
+SMOKE_K rc=0 wall=27s
+2026-11-30 09:05:55,283 - INFO - Rank 0 | Epoch: 1, Test Accuracy 0.41006684460401066
+2026-11-30 09:05:59,999 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 2 on rank 0: 672530 / 1600582 = 0.4201784101033249
+2026-11-30 09:06:01,632 - INFO - Rank 0 | Epoch: 2, Test Accuracy 0.45997590759855445
+2026-11-30 09:06:01,632 - INFO - Rank 0 | Max acc:0.45997590759855445
+[2026-11-30 09:06:02] END SMOKE_K rc=0
+[2026-11-30 09:06:21] START L15_s42 (ep=10 bw=none pt=metis)
+kill_clients: client 进程已清空
+WARN: L15_s42 墙钟 70s 或含 Traceback/kex → 30s 后自动重试一次
+L15_s42 rc=0 wall=70s
+2026-11-30 09:09:13,476 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.497460849847651
+2026-11-30 09:09:17,913 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2757606 / 6027417 = 0.45751040619887423
+2026-11-30 09:09:19,562 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.493327349599641
+2026-11-30 09:09:19,562 - INFO - Rank 0 | Max acc:0.497460849847651
+[2026-11-30 09:09:20] END L15_s42 rc=0
+[2026-11-30 09:09:39] START L15g_s42 (ep=10 bw=1g pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+WARN: L15g_s42 墙钟 86s 或含 Traceback/kex → 30s 后自动重试一次
+L15g_s42 rc=0 wall=5s
+2026-11-30 09:11:05,621 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.48914660934879656
+2026-11-30 09:11:10,102 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2757465 / 6025542 = 0.45762937176439894
+2026-11-30 09:11:12,782 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.49212272952736374
+2026-11-30 09:11:12,782 - INFO - Rank 0 | Max acc:0.49212272952736374
+tc off
+[2026-11-30 09:15:04] ===== 11-30 批次启动：§4.1 空格 4 行 + 长程 2 条 = 26 run（+2 冒烟） =====
+[2026-11-30 09:15:04] SKIP SMOKE_K（快照已存在，续跑跳过）
+[2026-11-30 09:15:04] SKIP L15_s42（快照已存在，续跑跳过）
+[2026-11-30 09:15:04] SKIP L15g_s42（快照已存在，续跑跳过）
+[2026-11-30 09:15:09] ensure_servers: 重建 servers (metis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "metis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-30 09:15:35] START L15_s43 (ep=10 bw=none pt=metis)
+kill_clients: client 进程已清空
+WARN: L15_s43 墙钟 70s 或含 Traceback/kex → 30s 后自动重试一次
+L15_s43 rc=0 wall=70s
+2026-11-30 09:18:26,957 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.48454070907244257
+2026-11-30 09:18:31,468 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2756767 / 6028698 = 0.4572740250050674
+2026-11-30 09:18:33,156 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.48428088905685335
+2026-11-30 09:18:33,156 - INFO - Rank 0 | Max acc:0.48454070907244257
+[2026-11-30 09:18:34] END L15_s43 rc=0
+[2026-11-30 09:18:53] START L15g_s43 (ep=10 bw=1g pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+WARN: L15g_s43 墙钟 86s 或含 Traceback/kex → 30s 后自动重试一次
+L15g_s43 rc=0 wall=87s
+2026-11-30 09:22:16,816 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4643692278621537
+2026-11-30 09:22:21,332 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2756565 / 6025822 = 0.4574587500261375
+2026-11-30 09:22:24,033 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.4636370078182205
+2026-11-30 09:22:24,033 - INFO - Rank 0 | Max acc:0.4643692278621537
+tc off
+[2026-11-30 09:22:25] END L15g_s43 rc=0
+[2026-11-30 09:22:44] START L15_s44 (ep=10 bw=none pt=metis)
+kill_clients: client 进程已清空
+WARN: L15_s44 墙钟 71s 或含 Traceback/kex → 30s 后自动重试一次
+L15_s44 rc=0 wall=70s
+2026-11-30 09:25:36,397 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.501358150081489
+2026-11-30 09:25:40,902 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2757738 / 6026135 = 0.45762964155300206
+2026-11-30 09:25:42,564 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5001062900063774
+2026-11-30 09:25:42,564 - INFO - Rank 0 | Max acc:0.501358150081489
+[2026-11-30 09:25:43] END L15_s44 rc=0
+[2026-11-30 09:26:02] START L15g_s44 (ep=10 bw=1g pt=metis)
+tc 1gbit on
+kill_clients: client 进程已清空
+WARN: L15g_s44 墙钟 89s 或含 Traceback/kex → 30s 后自动重试一次
+L15g_s44 rc=0 wall=87s
+2026-11-30 09:29:28,682 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.491910149514609
+2026-11-30 09:29:33,193 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2757543 / 6027057 = 0.45752728072755905
+2026-11-30 09:29:35,849 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.494272149656329
+2026-11-30 09:29:35,850 - INFO - Rank 0 | Max acc:0.494272149656329
+tc off
+[2026-11-30 09:29:37] END L15g_s44 rc=0
+[2026-11-30 09:29:56] START L1_long (ep=30 bw=none pt=metis)
+kill_clients: client 进程已清空
+WARN: L1_long 墙钟 154s 或含 Traceback/kex → 30s 后自动重试一次
+L1_long rc=0 wall=155s
+2026-11-30 09:35:36,399 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 28 on rank 0: 3336744 / 11239012 = 0.29688944188332567
+2026-11-30 09:35:40,866 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 29 on rank 0: 3414094 / 11575726 = 0.29493562649979793
+2026-11-30 09:35:42,598 - INFO - Rank 0 | Epoch: 29, Test Accuracy 0.5083969105038146
+2026-11-30 09:35:42,599 - INFO - Rank 0 | Max acc:0.5086567305194039
+[2026-11-30 09:35:43] END L1_long rc=0
+[2026-11-30 09:36:02] ensure_servers: 重建 servers (cmetis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-30 09:36:27] START SMOKE_LV (ep=3 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+WARN: SMOKE_LV 墙钟 32s 或含 Traceback/kex → 30s 后自动重试一次
+SMOKE_LV rc=0 wall=32s
+2026-11-30 09:38:01,206 - INFO - Rank 0 | Epoch: 1, Test Accuracy 0.5398823723929423
+2026-11-30 09:38:08,567 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 2 on rank 0: 0 / 41539 = 0.0
+2026-11-30 09:38:08,580 - INFO - Rank 0 | Epoch: 2, Test Accuracy 0.5959562557573753
+2026-11-30 09:38:08,580 - INFO - Rank 0 | Max acc:0.5959562557573753
+[2026-11-30 09:38:09] END SMOKE_LV rc=0
+[2026-11-30 09:38:29] START L1c_s42 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+WARN: L1c_s42 墙钟 68s 或含 Traceback/kex → 30s 后自动重试一次
+L1c_s42 rc=0 wall=69s
+2026-11-30 09:41:16,752 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4829817889789073
+2026-11-30 09:41:21,101 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2351293 / 5764882 = 0.4078648964540818
+2026-11-30 09:41:22,768 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.48692632921557977
+2026-11-30 09:41:22,768 - INFO - Rank 0 | Max acc:0.48692632921557977
+[2026-11-30 09:41:24] END L1c_s42 rc=0
+[2026-11-30 09:41:43] START L1cg_s42 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+WARN: L1cg_s42 墙钟 84s 或含 Traceback/kex → 30s 后自动重试一次
+L1cg_s42 rc=0 wall=86s
+2026-11-30 09:45:03,461 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5096487705789262
+2026-11-30 09:45:07,809 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2351523 / 5765855 = 0.4078359584137999
+2026-11-30 09:45:10,395 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5088929305335759
+2026-11-30 09:45:10,396 - INFO - Rank 0 | Max acc:0.5096487705789262
+tc off
+[2026-11-30 09:45:11] END L1cg_s42 rc=0
+[2026-11-30 09:45:34] START L12c_s42 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+WARN: L12c_s42 墙钟 110s 或含 Traceback/kex → 30s 后自动重试一次
+L12c_s42 rc=0 wall=109s
+2026-11-30 09:49:41,357 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.43439544606372676
+2026-11-30 09:49:51,425 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 12275728 = 0.0
+2026-11-30 09:49:51,438 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.4329310059758604
+2026-11-30 09:49:51,438 - INFO - Rank 0 | Max acc:0.43439544606372676
+[2026-11-30 09:49:52] END L12c_s42 rc=0
+[2026-11-30 09:50:15] START L12cg_s42 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L12cg_s42 rc=0 wall=655s
+tc off
+[2026-11-30 10:05:12] ===== 11-30 批次启动：§4.1 空格 4 行 + 长程 2 条 = 26 run（+2 冒烟） =====
+[2026-11-30 10:05:12] SKIP SMOKE_K（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L15_s42（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L15g_s42（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L15_s43（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L15g_s43（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L15_s44（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L15g_s44（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L1_long（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP SMOKE_LV（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L1c_s42（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L1cg_s42（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L12c_s42（快照已存在，续跑跳过）
+[2026-11-30 10:05:12] SKIP L12cg_s42（快照已存在，续跑跳过）
+[2026-11-30 10:05:18] ensure_servers: 重建 servers (cmetis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-30 10:05:42] START L125c_s42 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+L125c_s42 rc=0 wall=83s
+2026-11-30 10:07:05,786 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6178283770697026
+2026-11-30 10:07:13,023 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 41539 = 0.0
+2026-11-30 10:07:13,036 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6152065569123935
+2026-11-30 10:07:13,036 - INFO - Rank 0 | Max acc:0.6178283770697026
+[2026-11-30 10:07:14] END L125c_s42 rc=0
+[2026-11-30 10:07:37] START L125cg_s42 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L125cg_s42 rc=0 wall=92s
+2026-11-30 10:09:09,221 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6069867964192078
+2026-11-30 10:09:16,518 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 41539 = 0.0
+2026-11-30 10:09:16,532 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.605120816307249
+2026-11-30 10:09:16,532 - INFO - Rank 0 | Max acc:0.6069867964192078
+tc off
+[2026-11-30 10:09:18] END L125cg_s42 rc=0
+[2026-11-30 10:09:37] START L1c_s43 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+L1c_s43 rc=0 wall=68s
+2026-11-30 10:10:46,408 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4911543094692586
+2026-11-30 10:10:50,699 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2350458 / 5763936 = 0.40778697057011043
+2026-11-30 10:10:52,304 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.49294942957696575
+2026-11-30 10:10:52,305 - INFO - Rank 0 | Max acc:0.49294942957696575
+[2026-11-30 10:10:53] END L1c_s43 rc=0
+[2026-11-30 10:11:12] START L1cg_s43 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L1cg_s43 rc=0 wall=85s
+2026-11-30 10:12:37,933 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4966813898008834
+2026-11-30 10:12:42,232 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2351140 / 5764245 = 0.4078834261902469
+2026-11-30 10:12:44,743 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.4983584099015046
+2026-11-30 10:12:44,743 - INFO - Rank 0 | Max acc:0.4983584099015046
+tc off
+[2026-11-30 10:12:46] END L1cg_s43 rc=0
+[2026-11-30 10:13:09] START L12c_s43 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+L12c_s43 rc=0 wall=109s
+2026-11-30 10:14:55,300 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6043649762618986
+2026-11-30 10:15:05,167 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 12275728 = 0.0
+2026-11-30 10:15:05,180 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6068450764107046
+2026-11-30 10:15:05,181 - INFO - Rank 0 | Max acc:0.6068450764107046
+[2026-11-30 10:15:06] END L12c_s43 rc=0
+[2026-11-30 10:15:29] START L12cg_s43 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+WARN: L12cg_s43 墙钟 140s 或含 Traceback/kex → 清场后 30s 自动重试一次
+kill_clients: client 进程已清空
+L12cg_s43 rc=0 wall=541s
+tc off
+[2026-11-30 10:27:34] END L12cg_s43 rc=0
+[2026-11-30 10:27:57] START L125c_s43 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+L125c_s43 rc=0 wall=84s
+2026-11-30 10:29:22,357 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5961924557715473
+2026-11-30 10:29:29,532 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 41539 = 0.0
+2026-11-30 10:29:29,546 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5968301958098118
+2026-11-30 10:29:29,546 - INFO - Rank 0 | Max acc:0.5968301958098118
+[2026-11-30 10:29:30] END L125c_s43 rc=0
+[2026-11-30 10:29:54] START L125cg_s43 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L125cg_s43 rc=0 wall=93s
+2026-11-30 10:31:26,715 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.607837116470227
+2026-11-30 10:31:33,925 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 41539 = 0.0
+2026-11-30 10:31:33,938 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6068450764107046
+2026-11-30 10:31:33,939 - INFO - Rank 0 | Max acc:0.607837116470227
+tc off
+[2026-11-30 10:31:35] END L125cg_s43 rc=0
+[2026-11-30 10:31:54] START L1c_s44 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+[2026-11-30 10:34:38] ===== 11-30 批次启动：§4.1 空格 4 行 + 长程 2 条 = 26 run（+2 冒烟） =====
+[2026-11-30 10:34:38] SKIP SMOKE_K（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L15_s42（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L15g_s42（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L15_s43（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L15g_s43（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L15_s44（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L15g_s44（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L1_long（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP SMOKE_LV（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L1c_s42（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L1cg_s42（快照已存在，续跑跳过）
+[2026-11-30 10:34:38] SKIP L12c_s42（快照已存在，续跑跳过）
+[2026-11-30 10:34:44] ensure_servers: 重建 servers (cmetis)
+kill_all: 4 台端口/进程已确认清空
+=> 开始运行 server.go，运行分布式服务端
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.2 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.2 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.3 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.3 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.4 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.4 machine.
+-> Start running cd /root/LeapGNN-Advanced/dist && nohup ./server -nodeip 192.168.16.5 -dataset ./repgnn_data/ogbn_arxiv0 -cachegroup "192.168.16.2,192.168.16.3,192.168.16.4,192.168.16.5" -cachetype static -partition_type "cmetis" -rpcport 18113 -statistic on remote 192.168.16.5 machine.
+servers ready (11s)
+[2026-11-30 10:35:09] START L12cg_s42 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L12cg_s42 rc=0 wall=132s
+2026-11-30 10:37:17,965 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6361102581666155
+2026-11-30 10:37:27,812 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 12275728 = 0.0
+2026-11-30 10:37:27,825 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6390627583437655
+2026-11-30 10:37:27,825 - INFO - Rank 0 | Max acc:0.6390627583437655
+tc off
+[2026-11-30 10:37:29] END L12cg_s42 rc=0
+[2026-11-30 10:37:44] SKIP L125c_s42（快照已存在，续跑跳过）
+[2026-11-30 10:37:44] SKIP L125cg_s42（快照已存在，续跑跳过）
+[2026-11-30 10:37:44] SKIP L1c_s43（快照已存在，续跑跳过）
+[2026-11-30 10:37:44] SKIP L1cg_s43（快照已存在，续跑跳过）
+[2026-11-30 10:37:44] SKIP L12c_s43（快照已存在，续跑跳过）
+[2026-11-30 10:37:52] START L12cg_s43 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+WARN: L12cg_s43 墙钟 128s 或含 Traceback/kex → 清场后 30s 自动重试一次
+kill_clients: client 进程已清空
+L12cg_s43 rc=0 wall=133s
+2026-11-30 10:42:44,419 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6211351772681106
+2026-11-30 10:42:54,380 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 12275728 = 0.0
+2026-11-30 10:42:54,393 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6234971774098307
+2026-11-30 10:42:54,394 - INFO - Rank 0 | Max acc:0.6234971774098307
+tc off
+[2026-11-30 10:42:55] END L12cg_s43 rc=0
+[2026-11-30 10:43:10] SKIP L125c_s43（快照已存在，续跑跳过）
+[2026-11-30 10:43:10] SKIP L125cg_s43（快照已存在，续跑跳过）
+[2026-11-30 10:43:14] START L1c_s44 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+L1c_s44 rc=0 wall=68s
+2026-11-30 10:44:24,352 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.5154829109289747
+2026-11-30 10:44:28,672 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2352752 / 5764547 = 0.40814169786455035
+2026-11-30 10:44:30,296 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.5144200108652006
+2026-11-30 10:44:30,297 - INFO - Rank 0 | Max acc:0.5154829109289747
+[2026-11-30 10:44:31] END L1c_s44 rc=0
+[2026-11-30 10:44:50] START L1cg_s44 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L1cg_s44 rc=0 wall=87s
+2026-11-30 10:46:17,967 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.4723527883411673
+2026-11-30 10:46:22,292 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 2350826 / 5764652 = 0.4078001586218908
+2026-11-30 10:46:24,872 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.4685735881144153
+2026-11-30 10:46:24,872 - INFO - Rank 0 | Max acc:0.4723527883411673
+tc off
+[2026-11-30 10:46:26] END L1cg_s44 rc=0
+[2026-11-30 10:46:49] START L12c_s44 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+L12c_s44 rc=0 wall=110s
+2026-11-30 10:48:35,964 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6457235987434159
+2026-11-30 10:48:45,895 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 12275728 = 0.0
+2026-11-30 10:48:45,908 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6476840588610435
+2026-11-30 10:48:45,909 - INFO - Rank 0 | Max acc:0.6476840588610435
+[2026-11-30 10:48:47] END L12c_s44 rc=0
+[2026-11-30 10:49:10] START L12cg_s44 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L12cg_s44 rc=0 wall=144s
+2026-11-30 10:51:31,025 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6202139972128399
+2026-11-30 10:51:40,854 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 12275728 = 0.0
+2026-11-30 10:51:40,867 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6212532772751966
+2026-11-30 10:51:40,867 - INFO - Rank 0 | Max acc:0.6212532772751966
+tc off
+[2026-11-30 10:51:42] END L12cg_s44 rc=0
+[2026-11-30 10:52:05] START L125c_s44 (ep=10 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+L125c_s44 rc=0 wall=84s
+2026-11-30 10:53:28,640 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6375746982544819
+2026-11-30 10:53:35,768 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 41539 = 0.0
+2026-11-30 10:53:35,781 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6390863783451827
+2026-11-30 10:53:35,782 - INFO - Rank 0 | Max acc:0.6390863783451827
+[2026-11-30 10:53:37] END L125c_s44 rc=0
+[2026-11-30 10:54:00] START L125cg_s44 (ep=10 bw=1g pt=cmetis)
+tc 1gbit on
+kill_clients: client 进程已清空
+L125cg_s44 rc=0 wall=95s
+2026-11-30 10:55:34,977 - INFO - Rank 0 | Epoch: 8, Test Accuracy 0.6411176984670619
+2026-11-30 10:55:42,435 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 9 on rank 0: 0 / 41539 = 0.0
+2026-11-30 10:55:42,448 - INFO - Rank 0 | Epoch: 9, Test Accuracy 0.6435269386116164
+2026-11-30 10:55:42,448 - INFO - Rank 0 | Max acc:0.6435269386116164
+tc off
+[2026-11-30 10:55:43] END L125cg_s44 rc=0
+[2026-11-30 10:56:07] START L125c_long (ep=30 bw=none pt=cmetis)
+kill_clients: client 进程已清空
+L125c_long rc=0 wall=230s
+2026-11-30 10:59:57,305 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 28 on rank 0: 0 / 41539 = 0.0
+2026-11-30 11:00:04,594 - INFO - Rank 0 | Epoch miss rate ( miss_num/try_num ) for epoch 29 on rank 0: 0 / 41539 = 0.0
+2026-11-30 11:00:04,607 - INFO - Rank 0 | Epoch: 29, Test Accuracy 0.6226468573588114
+2026-11-30 11:00:04,608 - INFO - Rank 0 | Max acc:0.6226468573588114
+[2026-11-30 11:00:05] END L125c_long rc=0
+[2026-11-30 11:00:20] ===== 26 run 全部完成，清场 =====
+kill_all: 4 台端口/进程已确认清空
+tc off
+192.168.16.2: server=0 port=0 tc=0
+192.168.16.3: server=0 port=0 tc=0
+192.168.16.4: server=0 port=0 tc=0
+192.168.16.5: server=0 port=0 tc=0
+[2026-11-30 11:00:21] ===== 链结束 =====

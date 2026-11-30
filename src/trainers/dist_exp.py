@@ -221,6 +221,9 @@ def run(gpuid, ngpus_per_node, args, log_queue):
             'feat': torch.frombuffer(raw, dtype=torch.float32).reshape(N, featdim).cuda(gpuid),
             'idx': torch.from_numpy(test_nid).cuda(gpuid),
         }
+        # 全图预取是一次性 setup 流量：Reset 清零，避免污染 server 侧 miss/try 累计统计
+        # （2026-11-29 实测污染量 = 0.75×169343 = 127008，曾把 cmetis 的 0 miss 淹成 0.60）
+        cache_client.Reset()
 
     loss_fn = torch.nn.BCEWithLogitsLoss() if multi else torch.nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.weight_decay, eps=1e-5)

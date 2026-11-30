@@ -1,0 +1,64 @@
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_ddp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 2 --grpc-port 192.168.16.4:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval -pt metis --seed 43 --util-interval 0.1 ' on remote 192.168.16.4 machine.
+fg_train_nid: 110072 ntrain_per_GPU: 27518
+-> feats chunk size: 4194304
+Got feature dim from server: 128
+dataset: /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0
+Total number of model params: 3016
+
+/root/LeapGNN-Advanced/src/trainers/dist_ddp.py:216: FutureWarning: The attribute `use_cuda` will be deprecated soon, please use ``use_device = 'cuda'`` instead.
+  with torch.autograd.profiler.profile(enabled=(args.gpu == 0), use_cuda=True) as prof:
+/root/LeapGNN-Advanced/src/storage/storage_dist.py:116: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:1544.)
+  frame[name].data = torch.frombuffer(features, dtype=torch.float32).reshape(len(tnid), self.feat_dim)
+
+real	1m42.706s
+user	1m23.121s
+sys	0m7.088s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_ddp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 3 --grpc-port 192.168.16.5:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval -pt metis --seed 43 --util-interval 0.1 ' on remote 192.168.16.5 machine.
+fg_train_nid: 110072 ntrain_per_GPU: 27518
+-> feats chunk size: 4194304
+Got feature dim from server: 128
+dataset: /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0
+Total number of model params: 3016
+
+/root/LeapGNN-Advanced/src/trainers/dist_ddp.py:216: FutureWarning: The attribute `use_cuda` will be deprecated soon, please use ``use_device = 'cuda'`` instead.
+  with torch.autograd.profiler.profile(enabled=(args.gpu == 0), use_cuda=True) as prof:
+/root/LeapGNN-Advanced/src/storage/storage_dist.py:116: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:1544.)
+  frame[name].data = torch.frombuffer(features, dtype=torch.float32).reshape(len(tnid), self.feat_dim)
+
+real	1m43.027s
+user	1m23.451s
+sys	0m7.255s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_ddp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 0 --grpc-port 192.168.16.2:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval -pt metis --seed 43 --util-interval 0.1 ' on remote 192.168.16.2 machine.
+fg_train_nid: 110072 ntrain_per_GPU: 27518
+-> feats chunk size: 4194304
+Got feature dim from server: 128
+dataset: /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0
+Total number of model params: 3016
+
+/root/LeapGNN-Advanced/src/trainers/dist_ddp.py:216: FutureWarning: The attribute `use_cuda` will be deprecated soon, please use ``use_device = 'cuda'`` instead.
+  with torch.autograd.profiler.profile(enabled=(args.gpu == 0), use_cuda=True) as prof:
+/root/LeapGNN-Advanced/src/storage/storage_dist.py:116: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:1544.)
+  frame[name].data = torch.frombuffer(features, dtype=torch.float32).reshape(len(tnid), self.feat_dim)
+
+real	1m46.278s
+user	1m26.776s
+sys	0m7.400s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_ddp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 1 --grpc-port 192.168.16.3:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval -pt metis --seed 43 --util-interval 0.1 ' on remote 192.168.16.3 machine.
+fg_train_nid: 110072 ntrain_per_GPU: 27518
+-> feats chunk size: 4194304
+Got feature dim from server: 128
+dataset: /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0
+Total number of model params: 3016
+
+/root/LeapGNN-Advanced/src/trainers/dist_ddp.py:216: FutureWarning: The attribute `use_cuda` will be deprecated soon, please use ``use_device = 'cuda'`` instead.
+  with torch.autograd.profiler.profile(enabled=(args.gpu == 0), use_cuda=True) as prof:
+/root/LeapGNN-Advanced/src/storage/storage_dist.py:116: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:1544.)
+  frame[name].data = torch.frombuffer(features, dtype=torch.float32).reshape(len(tnid), self.feat_dim)
+
+real	1m48.164s
+user	1m30.049s
+sys	0m7.150s
+

@@ -1,0 +1,70 @@
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 1 --grpc-port 192.168.16.3:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph khop -pt metis --jp off --mg-cache-mb 2048 --eval-full --gputil --util-interval 0.25 --seed 43 --util-interval 0.1 ' on remote 192.168.16.3 machine.
+new log_filename: /root/LeapGNN-Advanced/artifacts/logs/dist_exp_mgkhop_ptmetis_jpoff_ef_gcn_ogbn_arxiv0_trainer4_bs512_sl2-2_ep10_hd16_1.log
+-> feats chunk size: 4194304
+
+I1130 09:21:10.978927   39854 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:14.603318   39854 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:14.937168   39854 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:15.232546   39854 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:16.188007   39854 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+E1130 09:21:16.199518   41446 completion_queue.cc:800] Kick failed: UNKNOWN:eventfd_write: Bad file descriptor (9)
+
+real	1m25.909s
+user	0m40.094s
+sys	0m10.397s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 2 --grpc-port 192.168.16.4:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph khop -pt metis --jp off --mg-cache-mb 2048 --eval-full --gputil --util-interval 0.25 --seed 43 --util-interval 0.1 ' on remote 192.168.16.4 machine.
+new log_filename: /root/LeapGNN-Advanced/artifacts/logs/dist_exp_mgkhop_ptmetis_jpoff_ef_gcn_ogbn_arxiv0_trainer4_bs512_sl2-2_ep10_hd16_1.log
+-> feats chunk size: 4194304
+
+I1130 09:21:09.530225   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+E1130 09:21:09.541422   40470 completion_queue.cc:800] Kick failed: UNKNOWN:eventfd_write: Bad file descriptor (9)
+I1130 09:21:10.144996   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:10.885067   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:14.412901   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:14.706520   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:14.860720   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:15.176266   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:16.116768   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+E1130 09:21:16.128087   41554 completion_queue.cc:800] Kick failed: UNKNOWN:eventfd_write: Bad file descriptor (9)
+I1130 09:21:16.263409   39919 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+
+real	1m26.093s
+user	0m40.948s
+sys	0m10.229s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 3 --grpc-port 192.168.16.5:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph khop -pt metis --jp off --mg-cache-mb 2048 --eval-full --gputil --util-interval 0.25 --seed 43 --util-interval 0.1 ' on remote 192.168.16.5 machine.
+new log_filename: /root/LeapGNN-Advanced/artifacts/logs/dist_exp_mgkhop_ptmetis_jpoff_ef_gcn_ogbn_arxiv0_trainer4_bs512_sl2-2_ep10_hd16_1.log
+-> feats chunk size: 4194304
+
+I1130 09:21:07.220175   40090 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:08.106492   40090 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:08.832199   40090 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+E1130 09:21:08.842375   40521 completion_queue.cc:800] Kick failed: UNKNOWN:eventfd_write: Bad file descriptor (9)
+I1130 09:21:10.491050   40090 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:12.195858   40090 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:13.554499   40090 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+
+real	1m26.149s
+user	0m40.230s
+sys	0m10.244s
+
+-> Start running ' export PATH=/root/miniconda3/envs/repgnn/bin:\$PATH && cd /root/LeapGNN-Advanced/src/trainers && export GLOO_SOCKET_IFNAME=eth0 && export CUDA_VISIBLE_DEVICES=0 && time python3 /root/LeapGNN-Advanced/src/trainers/dist_exp.py -mn gcn -bs 512 -s 2-2 -ep 10 -lr 0.01 --dist-url 'tcp://192.168.16.2:23451' --world-size 4 --rank 0 --grpc-port 192.168.16.2:18113 -d /root/LeapGNN-Advanced/./dist/repgnn_data/ogbn_arxiv0 -hd 16 -wkr 4 --log --eval --micrograph khop -pt metis --jp off --mg-cache-mb 2048 --eval-full --gputil --util-interval 0.25 --seed 43 --util-interval 0.1 ' on remote 192.168.16.2 machine.
+new log_filename: /root/LeapGNN-Advanced/artifacts/logs/dist_exp_mgkhop_ptmetis_jpoff_ef_gcn_ogbn_arxiv0_trainer4_bs512_sl2-2_ep10_hd16_1.log
+-> feats chunk size: 4194304
+
+I1130 09:21:07.703163   48116 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:08.464945   48116 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:09.926537   48116 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:10.235894   48116 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+E1130 09:21:10.249504   48795 completion_queue.cc:800] Kick failed: UNKNOWN:eventfd_write: Bad file descriptor (9)
+I1130 09:21:12.473020   48116 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+E1130 09:21:12.486945   49155 completion_queue.cc:800] Kick failed: UNKNOWN:eventfd_write: Bad file descriptor (9)
+I1130 09:21:14.324936   48116 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1130 09:21:15.289562   48116 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+E1130 09:21:15.303926   49564 completion_queue.cc:800] Kick failed: UNKNOWN:eventfd_write: Bad file descriptor (9)
+
+real	1m26.466s
+user	0m45.814s
+sys	0m11.721s
+
