@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# §4.1 空格 4 行补齐链（2026-11-30，node0 执行；docs/cluster_session_2026-11-29.md §5.4）
+# §4.1 空格 4 行补齐链（2026-11-30，node0 执行；docs/docs/sessions/cluster_session_2026-11-29.md §5.4）
 # 26 run：批次1 metis（L15×6 + L1_long）→ 批次2 cmetis（L1c/L12c/L125c ×6 + L125c_long）
 # 对 §5.4 字面命令的修正（详见当日会话记录）：
 #   ① 命令保持无 γ 标志（默认 γ1.0，与存档 L12/L125/X2 对照行同设置）；分区侧对齐——

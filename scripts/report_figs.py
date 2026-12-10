@@ -1,5 +1,5 @@
 """中期报告插图生成脚本：python scripts/report_figs.py（产出 docs/figs/*.pdf）
-数据硬编码自 docs/leapgnn_reproduction_report.md（集群 E1-E10）与本地验证运行（2026-11-23）。
+数据硬编码自 docs/docs/reports/leapgnn_reproduction_report.md（集群 E1-E10）与本地验证运行（2026-11-23）。
 """
 import os
 
@@ -22,32 +22,45 @@ def save(fig, name):
     print('wrote', name)
 
 
-# ---------- 图1：分布式 GNN 训练与特征获取示意 ----------
-fig, ax = plt.subplots(figsize=(6.4, 3.1))
-ax.set_xlim(0, 10); ax.set_ylim(0, 5); ax.axis('off'); ax.grid(False)
+# ---------- 图1：分布式 GNN 训练与特征获取示意（2026-11-30 重设计：统一外框锚点/加宽间隙/中文标签） ----------
+plt.rcParams['font.family'] = ['WenQuanYi Micro Hei', 'DejaVu Sans']
+fig, ax = plt.subplots(figsize=(6.6, 3.4))
+ax.set_xlim(0, 10); ax.set_ylim(0, 5.2); ax.axis('off'); ax.grid(False)
+
+X0, X1, W = 0.5, 5.9, 3.6          # 外框：0.5-4.1 与 5.9-9.5，间隙 4.1-5.9（1.8 宽）
+BY0, BY1 = 0.7, 4.3                # 外框纵向
+TR0, TR1 = 0.9, 2.1                # trainer 内框
+CA0, CA1 = 2.7, 3.9                # cache 内框（层间间隙 2.1-2.7 = 0.6）
 
 
 def node_box(x, title):
-    ax.add_patch(FancyBboxPatch((x, 0.6), 3.6, 3.6, boxstyle='round,pad=0.08',
+    ax.add_patch(FancyBboxPatch((x, BY0), W, BY1 - BY0, boxstyle='round,pad=0.06',
                                 fc='#EEF3FA', ec='#4C72B0', lw=1.2))
-    ax.add_patch(Rectangle((x + 0.3, 2.5), 3.0, 1.3, fc='#DCE6F5', ec='#4C72B0'))
-    ax.text(x + 1.8, 3.15, 'cache server\n(partition features)', ha='center', va='center', fontsize=8)
-    ax.add_patch(Rectangle((x + 0.3, 0.9), 3.0, 1.3, fc='#FDEBD8', ec='#DD8452'))
-    ax.text(x + 1.8, 1.55, 'trainer (GNN sampling\n+ forward/backward)', ha='center', va='center', fontsize=8)
-    ax.text(x + 1.8, 4.45, title, ha='center', fontsize=9.5, weight='bold')
+    ax.add_patch(Rectangle((x + 0.25, CA0), W - 0.5, CA1 - CA0, fc='#DCE6F5', ec='#4C72B0'))
+    ax.text(x + W / 2, (CA0 + CA1) / 2, '缓存服务器\n（本分区特征）', ha='center', va='center', fontsize=8)
+    ax.add_patch(Rectangle((x + 0.25, TR0), W - 0.5, TR1 - TR0, fc='#FDEBD8', ec='#DD8452'))
+    ax.text(x + W / 2, (TR0 + TR1) / 2, '训练进程\n（采样 + 前向/反向）', ha='center', va='center', fontsize=8)
+    ax.text(x + W / 2, 4.55, title, ha='center', va='center', fontsize=9.5, weight='bold')
 
 
-node_box(0.6, 'node 0')
-node_box(5.8, 'node 1')
-ax.add_patch(FancyArrowPatch((2.4, 1.55), (2.4, 2.5), arrowstyle='-|>', mutation_scale=12, color='#55A868', lw=1.6))
-ax.text(2.55, 2.02, 'local hit', color='#2E7D32', fontsize=8)
-ax.add_patch(FancyArrowPatch((4.2, 3.15), (6.1, 3.15), arrowstyle='<|-|>', mutation_scale=12, color='#C44E52', lw=1.6))
-ax.text(5.15, 3.35, 'remote fetch (miss)', color='#C44E52', fontsize=8, ha='center')
-ax.add_patch(FancyArrowPatch((4.2, 1.4), (6.1, 1.4), arrowstyle='<|-|>', mutation_scale=12,
+node_box(X0, '节点 0（分区 0）')
+node_box(X1, '节点 1（分区 1）')
+# 层间：本地命中（间隙 2.1-2.7 内，标签在间隙右侧、框内空白处）
+ax.add_patch(FancyArrowPatch((2.0, TR1), (2.0, CA0), arrowstyle='-|>', mutation_scale=12,
+                             color='#55A868', lw=1.6))
+ax.text(2.2, (TR1 + CA0) / 2, '本地命中', color='#2E7D32', fontsize=8, va='center')
+# 跨机：cache 层双向 = miss 拉取（锚点=两外框边 4.1 / 5.9）
+ax.add_patch(FancyArrowPatch((X0 + W, 3.3), (X1, 3.3), arrowstyle='<|-|>', mutation_scale=12,
+                             color='#C44E52', lw=1.6))
+ax.text((X0 + W + X1) / 2, 3.55, '跨机拉取（miss）', color='#C44E52', fontsize=8,
+        ha='center', va='bottom')
+# 跨机：trainer 层双向虚线 = 梯度同步/模型迁移（两行标签防溢出间隙）
+ax.add_patch(FancyArrowPatch((X0 + W, 1.5), (X1, 1.5), arrowstyle='<|-|>', mutation_scale=12,
                              color='#4C72B0', lw=1.2, linestyle='--'))
-ax.text(5.15, 1.05, 'gradient sync / model migration', color='#4C72B0', fontsize=8, ha='center')
-ax.text(5.0, 0.05, 'graph partitioned by METIS; each node caches its own partition and pulls missing features from peers',
-        ha='center', fontsize=7.5, style='italic')
+ax.text((X0 + W + X1) / 2, 1.25, '梯度同步 /\n模型迁移', color='#4C72B0', fontsize=8,
+        ha='center', va='top')
+ax.text(5.0, 0.25, '图被 METIS 划分为分区；各节点缓存本分区特征，未命中经缓存服务器互联向 peer 拉取',
+        ha='center', va='center', fontsize=7.5, style='italic')
 save(fig, 'fig_arch.pdf')
 
 # ---------- 图2：划分质量（创新点一离线指标） ----------

@@ -6,7 +6,7 @@
 
 当前进度：**单机复现 + 4 节点云集群基线复现（E1–E10）完成**，两项创新点已实现并在本地 2 节点
 模拟完成首轮验证；集群已从镜像重建（2026-11-26），下一步跑创新点集群实验矩阵与多数据集
-（见 [docs/cluster_restart_guide.md](docs/cluster_restart_guide.md)）。
+（见 [docs/guides/cluster_restart_guide.md](docs/guides/cluster_restart_guide.md)）。
 
 ---
 
@@ -40,7 +40,7 @@ LeapGNN-Advanced/
 ├── dist/                   # Go 缓存服务器（gRPC + /dev/shm）：缓存本分区特征、PeerServerGet 互拉
 │   ├── server.go  common/  rpc/  services/  peerclient/  conf/
 │   └── repgnn_data/        #   数据集 + METIS 分区（不入 git，见下文数据准备）
-├── docs/                   # 全部文档（含 opening_report/ 申报书、中期报告、集群指南）
+├── docs/                   # 文档（分 guides/reports/results/sessions/upstream 五子目录 + figs）
 ├── artifacts/              # 运行产物（不入 git 主体）：logs/ 运行日志、reference_logs/ 上游参考日志
 ├── experiments/            # 归档的消融/对照实验代码（不维护，见其 README）
 └── 3rdparties/             # DGL 0.4.1 源码（git submodule）+ protoc
@@ -50,16 +50,19 @@ LeapGNN-Advanced/
 
 | 文档 | 内容 |
 |------|------|
-| [docs/single_gpu_reproduction.md](docs/single_gpu_reproduction.md) | **单机复现主文档**：原理、数据流、指标含义、复现结果、代码索引 |
-| [docs/multi_node_guide.md](docs/multi_node_guide.md) | **多节点上云指南**：租节点配置建议、逐节点部署、启动、限带宽、验收 |
-| [docs/cluster_restart_guide.md](docs/cluster_restart_guide.md) | **集群重启/恢复指南**：当前集群台账、从镜像重建流程、推代码、多数据集下载与实验矩阵 |
-| [docs/innovations.md](docs/innovations.md) | **两个创新点**（共邻加权 METIS / Louvain 静态微图）的模块地图、开关、实验矩阵与首轮验证 |
-| [docs/progress_report.md](docs/progress_report.md) | 阶段工作报告（复现指标汇总表） |
-| [docs/upstream_readme_zh.md](docs/upstream_readme_zh.md) / [upstream_readme_en.md](docs/upstream_readme_en.md) / [upstream_readme_old.md](docs/upstream_readme_old.md) | 上游 LeapGNN 仓库原 README（存档） |
+| [guides/cluster_runbook.md](docs/guides/cluster_runbook.md) | **集群实验操作手册**：台账、矩阵行表、命令逐词注解 |
+| [guides/cluster_restart_guide.md](docs/guides/cluster_restart_guide.md) | **集群重启/恢复指南**：从镜像重建流程、推代码、多数据集、故障速查 |
+| [guides/single_gpu_reproduction.md](docs/guides/single_gpu_reproduction.md) | **单机复现主文档**：原理、数据流、指标含义、复现结果、代码索引 |
+| [guides/multi_node_guide.md](docs/guides/multi_node_guide.md) | **多节点上云指南**：租节点配置建议、逐节点部署、限带宽、验收 |
+| [reports/midterm_report.pdf](docs/reports/midterm_report.pdf) | **中期研究报告**（LaTeX 源码同目录） |
+| [reports/improvements_2026-11-27.md](docs/reports/improvements_2026-11-27.md) | 降本改进本地验证（热缓存/裁剪/N_max/eval 降频/get/cmetis） |
+| [reports/innovations.md](docs/reports/innovations.md) | 创新点模块地图、开关、实验矩阵与口径纪律 |
+| [results/](docs/results/) | 集群实验结果（11-27 夜跑、11-28/29 seed、11-30 因子终版） |
+| [upstream/](docs/upstream/) | 上游 LeapGNN 仓库原 README 与开发记录（存档） |
 
 ## 环境（repgnn conda env，Python 3.9）
 
-要点（细节与坑见 [docs/single_gpu_reproduction.md](docs/single_gpu_reproduction.md)）：
+要点（细节与坑见 [docs/guides/single_gpu_reproduction.md](docs/guides/single_gpu_reproduction.md)）：
 
 - **torch 2.4.1+cu124**（RTX 40xx 为 sm_89，上游指定的 cu113 无内核）；pip 用清华镜像。
 - **DGL 0.4.1** 由 `3rdparties/dgl` 源码编译；`setup.py install` 后需手动
@@ -99,5 +102,5 @@ python scripts/local_dist.py --nodes 2 --epoch 1 --eval --partition-type wmetis 
 
 ## 多节点
 
-见 [docs/multi_node_guide.md](docs/multi_node_guide.md)：租节点配置与成本建议、逐节点部署清单、
+见 [docs/guides/multi_node_guide.md](docs/guides/multi_node_guide.md)：租节点配置与成本建议、逐节点部署清单、
 `deploy/` 启动流程、tc 限带宽、与单机基线的验收对照。
