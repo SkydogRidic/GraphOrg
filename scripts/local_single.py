@@ -11,7 +11,7 @@ LeapGNN 单机简化版训练脚本
 - 针对 8GB 显存做了保守默认值
 
 用法：
-    cd /path/to/LeapGNN-Advanced
+    cd /path/to/GraphOrg
     conda activate repgnn
     python scripts/local_single.py -d ./dist/repgnn_data/ogbn_arxiv0 -bs 256 -s 2-2 -ep 1 -hd 16 -mn gat
 """

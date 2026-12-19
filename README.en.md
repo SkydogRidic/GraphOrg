@@ -1,4 +1,4 @@
-# LeapGNN-Advanced
+# GraphOrg
 
 [简体中文](README.md) | **English**
 
@@ -12,7 +12,7 @@ Completed so far: single-GPU reproduction, 4-node cluster baseline reproduction 
 ## Repository Layout
 
 ```
-LeapGNN-Advanced/
+GraphOrg/
 ├── src/                     # Python source code
 │   ├── trainers/            #   Distributed training entry points
 │   │   ├── dist_ddp.py      #     DDP baseline: per-partition seeds + all-reduce gradients

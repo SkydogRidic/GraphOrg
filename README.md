@@ -1,4 +1,4 @@
-# LeapGNN-Advanced
+# GraphOrg
 
 **简体中文** | [English](README.en.md)
 
@@ -12,7 +12,7 @@
 ## 仓库结构
 
 ```
-LeapGNN-Advanced/
+GraphOrg/
 ├── src/                     # Python 源码
 │   ├── trainers/            #   分布式训练入口
 │   │   ├── dist_ddp.py      #     DDP 基线：每 worker 训本分区 seed + all-reduce 梯度
