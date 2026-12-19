@@ -27,5 +27,9 @@ dist/server_done.txt
 # Claude Code 本地配置与上下文总结
 .claude/
 
+# 含个人信息的本地文档（不上传 GitHub）
+docs/
+opening report/
+
 # Go 安装包（大文件，不入库）
 go1.19.3.linux-amd64.tar.gz
