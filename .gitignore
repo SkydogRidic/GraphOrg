@@ -23,3 +23,9 @@ deploy/script_auto_server_client_tmp_try.py
 # Go 缓存服务器编译产物与运行时遗留
 dist/server
 dist/server_done.txt
+
+# Claude Code 本地配置与上下文总结
+.claude/
+
+# Go 安装包（大文件，不入库）
+go1.19.3.linux-amd64.tar.gz
